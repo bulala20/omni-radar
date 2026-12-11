@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-11",
+  "candidates": [
+    {
+      "title": "[开源项目] wrong-nebula/sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "source": "GitHub Trending",
+      "grade": "S",
+      "rrf_score": 0.013375,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:19285"
+      ],
+      "digest": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an inde…"
+    },
+    {
+      "title": "万字长文图解 Agent 面试题：ReAct、MCP、Skills、Function call、Tools、A2A、Workflow 等",
+      "url": "https://juejin.cn/post/7628156003448553506",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.011992,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:4374"
+      ],
+      "digest": "大家好，我是小林。 今年，AI 圈子里最火的一个词，毫无疑问就是 Agent（智能体）。 打开技术社区，满屏都是 Age…"
+    },
+    {
+      "title": "前端开发 AI Agent 智能体，需要掌握哪些知识？",
+      "url": "https://juejin.cn/post/7547330342706921518",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.011991,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:22168"
+      ],
+      "digest": "大家好，我是双越老师。本文介绍前端人员开发一个 AI Agent 需要哪些核心技能，包括 LLM 提示词工程 langC…"
+    },
+    {
+      "title": "用OpenClaw搭了16个AI Agent，一个人运营13个自媒体平台",
+      "url": "https://juejin.cn/post/7607082524309061672",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.011982,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "业务/变现×1",
+        "社区热度:29672"
+      ],
+      "digest": "大家好，我是孟健。 昨晚9点半，我的16个AI员工同时开工了。 不是夸张。8个平台运营Agent在21:30到21:56…"
+    },
+    {
+      "title": "[开源项目] chu-uu/AgentDesk",
+      "url": "https://github.com/chu-uu/AgentDesk",
+      "source": "GitHub Trending",
+      "grade": "S",
+      "rrf_score": 0.011931,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "业务/变现×2",
+        "社区热度:64"
+      ],
+      "digest": "基于 Python 和 Vue 的多 Agent 智能客服工作台，支持意图识别、Agent 路由、多轮对话记忆、RAG …"
+    },
+    {
+      "title": "字节跳动开源 AI Agent 框架 Agent TARS",
+      "url": "https://juejin.cn/post/7483870074287243303",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.011789,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:3609"
+      ],
+      "digest": "字节开源了一套 AI Agent 框架：Agent TARS 支持深度研究、电脑操作、文件编辑、MCP。 字节跳动开源 …"
+    },
+    {
+      "title": "[开源项目] raingracklegive/AI-Engineering-Workshop",
+      "url": "https://github.com/raingracklegive/AI-Engineering-Workshop",
+      "source": "GitHub Trending",
+      "grade": "S",
+      "rrf_score": 0.011639,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×4",
+        "社区热度:116"
+      ],
+      "digest": "AI Engineering Workshop brings together hands-on tutorials a…"
+    },
+    {
+      "title": "[LLM-Agents]万字长文深度解析Agent反思工作流框架Reflexion下篇：ReflectionAgent workflow",
+      "url": "https://juejin.cn/post/7373579100285747209",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.011624,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:3538"
+      ],
+      "digest": "本文在LLM ReAct工作流程基础上探讨如何构建反思工作流，如何设计scratchpad，如何设计反思的Prompt，…"
+    },
+    {
+      "title": "AI圈名词全解：LLM、Agent、MCP、RAG、Skill、Workflow……",
+      "url": "https://juejin.cn/post/7628424522786275378",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.011486,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×4",
+        "社区热度:310"
+      ],
+      "digest": "最近AI圈的新词是不是越冒越多？什么LLM、Agent、MCP、RAG、Skill、Workflow……看着一堆英文缩写…"
+    },
+    {
+      "title": "🔥🔥🔥AI Agent从入门到实践：从底层原理到如何从0手搓一个AI 智能体",
+      "url": "https://juejin.cn/post/7624357532246507561",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.011448,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:13094"
+      ],
+      "digest": "上周五下午，组里一个平时挺上进的同事跑到我工位旁。 “老大，我那个 Agent 又抽风了。”他挠着头，“调了两天 pro…"
+    },
+    {
+      "title": "🚀 从0搞懂 LLM 生态：Prompt、Agent、Function Call、Skill、MCP、RAG、Workflow… 一文带你入门",
+      "url": "https://juejin.cn/post/7648152309277589544",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.011319,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×4",
+        "社区热度:270"
+      ],
+      "digest": "本文系统讲解了LLM生态核心概念，包括Prompt、Agent、Function Calling、Skill、MCP、R…"
+    },
+    {
+      "title": "【最佳实践】Anthropic：如何构建有效的 Agent",
+      "url": "https://juejin.cn/post/7451194645646475299",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.011161,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:1781"
+      ],
+      "digest": "Anthropic 公司最近发表了一篇博文，对如何构建有效的 LLM Agent 提供了系统性阐述，并深入探讨了各种 W…"
+    },
+    {
+      "title": "前端视角下认识 AI Agent 和 LangChain",
+      "url": "https://juejin.cn/post/7604039449468895282",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.011131,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:8195"
+      ],
+      "digest": "在过去的一年里，我们见证了大型语言模型（LLM）的飞速发展。从 ChatGPT 到各种开源模型，它们强大的对话和内容生成…"
+    },
+    {
+      "title": "[开源项目] CentipedeIntrigue/opencode-coding-agent-toolkit",
+      "url": "https://github.com/CentipedeIntrigue/opencode-coding-agent-toolkit",
+      "source": "GitHub Trending",
+      "grade": "S",
+      "rrf_score": 0.011087,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×4",
+        "社区热度:17"
+      ],
+      "digest": "OpenCode Coding Agent Toolkit refers to an MIT-licensed, pro…"
+    },
+    {
+      "title": "从workflow到ReAct提升Agent智能化水平",
+      "url": "https://juejin.cn/post/7494448615240286243",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.01103,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:1268"
+      ],
+      "digest": "本文介绍ReAct框架Agent和传统workflow方式之间的区别，顺带说明其依赖的FunctionCall能力，以及…"
+    },
+    {
+      "title": "[开源项目] sarvarbekabdupattoyev/dictator-win",
+      "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+      "source": "GitHub Trending",
+      "grade": "S",
+      "rrf_score": 0.010986,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:833"
+      ],
+      "digest": "Open-source Hermes AI agent for Windows. Control apps, files…"
+    },
+    {
+      "title": "LLM Agent提效进阶1：反思工作流——91%精度大超GPT-4 24%",
+      "url": "https://juejin.cn/post/7371319684841881611",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.010942,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "业务/变现×1",
+        "社区热度:2480"
+      ],
+      "digest": "今天我们将深入LLM中4种Agent工作流中的反思工作流，反思一种让LLM自动执行提供关键反馈的步骤，并自动批评自己的输…"
+    },
+    {
+      "title": "2026年前端开发工程师转型AI Agent开发工程师全指南",
+      "url": "https://juejin.cn/post/7631007870080073770",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.010865,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:27582"
+      ],
+      "digest": "深度剖析前端工程师转型AI Agent开发的必要性、可行性及完整路径，通过对比技术栈、分析核心优势、构建知识图谱，为处于…"
+    },
+    {
+      "title": "走进 AI Agent",
+      "url": "https://juejin.cn/post/7670003108343513122",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.01077,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:22694"
+      ],
+      "digest": "如果你刚接触 AI Agent，可能会觉得这个概念既熟悉又陌生——熟悉是因为到处都在谈论，陌生是因为很难说清楚它到底是什…"
+    },
+    {
+      "title": "🔥从聊天到干活：三分钟搞懂 LLM、Agent、RAG、Skill",
+      "url": "https://juejin.cn/post/7608782906941308968",
+      "source": "掘金",
+      "grade": "S",
+      "rrf_score": 0.010732,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:6242"
+      ],
+      "digest": "面试官:现在大家聊的 LLM、Agent、RAG、Function Calling、Skill 这些你怎么看？"
+    }
+  ]
+}

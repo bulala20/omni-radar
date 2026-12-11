@@ -1,0 +1,5 @@
+# OmniRadar V4.5 核心主干仅依赖 Python 3.12+ 标准库即可零依赖运行！
+# 以下均为可选生产增强依赖（启用 MySQL 存储、Pandas 报表或 Scrapy 适配器时安装）：
+pandas>=2.2.0
+pymysql>=1.1.1
+# scrapy>=2.11.0

@@ -1,0 +1,52 @@
+name: OmniRadar Daily Pipeline
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # UTC 00:00 = 北京时间每日 08:00 自动执行
+  workflow_dispatch:       # 支持随时手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: omni-radar-daily
+  cancel-in-progress: false
+
+jobs:
+  run-radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run OmniRadar full pipeline
+        env:
+          RADAR_BASE_URL: ${{ secrets.RADAR_BASE_URL }}
+          RADAR_API_KEY: ${{ secrets.RADAR_API_KEY }}
+          RADAR_FAST_MODEL: ${{ secrets.RADAR_FAST_MODEL }}
+          RADAR_STRONG_MODEL: ${{ secrets.RADAR_STRONG_MODEL }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
+          DINGTALK_WEBHOOK_URL: ${{ secrets.DINGTALK_WEBHOOK_URL }}
+        run: |
+          python -m omni_radar.cli run --json
+          python -m omni_radar.cli health
+
+      - name: Commit updated dashboard, wiki & analytics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/ wiki/ data/reports/ data/pending_analysis.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(daily): auto-update radar dashboard & LLM wiki [$(TZ='Asia/Shanghai' date +%Y-%m-%d)]"
+            git push
+          fi

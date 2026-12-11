@@ -1,0 +1,44 @@
+[
+  {
+    "title": "开源 LLM Wiki + RAG 混合知识库实战复盘：客服工单处理从 12 分钟降至 2 分钟",
+    "summary": "详细拆解架构设计、Prompt 边界与 SOP 落地步骤，附 GitHub 开源代码与生产环境踩坑复盘。",
+    "source": "GitHub Trending",
+    "metrics": {"stars": 320, "forks": 45},
+    "expected_min_grade": "A"
+  },
+  {
+    "title": "用 Python + Playwright + DeepSeek 搭建自动化投放素材监控工作流保姆级教程",
+    "summary": "含完整数据清洗、异常处理、飞书群 Webhook 推送与每日 Token 成本核算方法论。",
+    "source": "掘金",
+    "metrics": {"likes": 120, "comments": 32},
+    "expected_min_grade": "A"
+  },
+  {
+    "title": "某科技公司今日收盘股价微涨 0.8%，市场情绪平稳",
+    "summary": "今日盘中成交额平淡，暂无重大业务公告快讯。",
+    "source": "财经快讯",
+    "metrics": {},
+    "expected_max_grade": "B"
+  },
+  {
+    "title": "Show HN: Open-source MCP Agent Workflow Engine for Production Automation",
+    "summary": "Production playbook for deterministic workflows, retry guardrails, and benchmark results.",
+    "source": "Hacker News",
+    "metrics": {"points": 180, "comments": 90},
+    "expected_min_grade": "A"
+  },
+  {
+    "title": "某高管人事任命早报快讯",
+    "summary": "例行人事变动公告快讯，不涉及产品或技术细节。",
+    "source": "科技快讯",
+    "metrics": {},
+    "expected_max_grade": "B"
+  },
+  {
+    "title": "企业智能客服 RAG 准确率从 62% 提升到 91% 的 5 条实操拆解",
+    "summary": "涵盖文档切片策略、BM25+向量混合检索、Rerank 与拒答兜底机制，适用于游戏与电商客服团队。",
+    "source": "运营派",
+    "metrics": {"likes": 85},
+    "expected_min_grade": "A"
+  }
+]

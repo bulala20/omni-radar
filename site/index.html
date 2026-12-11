@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniRadar V4.5 · 每日多源情报与 LLM Wiki 看板</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1120;--panel:#111827;--card:#172033;--line:#263248;--ink:#f1f5f9;--muted:#94a3b8;--soft:#1e293b}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 52%,#312e81 100%);padding:42px 20px 32px;border-bottom:1px solid var(--line)}
+.inner{max-width:1240px;margin:0 auto}
+.tag{display:inline-block;font-size:12px;letter-spacing:1.6px;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.hero h1{font-size:30px;font-weight:800;margin-bottom:8px}
+.hero p{color:#cbd5e1;font-size:14.5px;margin-bottom:18px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:20px;color:#fff}
+.kpi span{font-size:12px;color:#94a3b8}
+.toolbar{position:sticky;top:0;z-index:40;background:rgba(11,17,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 20px}
+.toolbar-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nav-pill{padding:6px 12px;border-radius:18px;background:var(--soft);font-size:13px;border:1px solid var(--line);transition:.15s}
+.nav-pill:hover{border-color:var(--accent);color:#fff}
+.cnt{background:rgba(255,255,255,.1);padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px}
+.filters{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fbtn{background:var(--soft);color:var(--ink);border:1px solid var(--line);padding:5px 11px;border-radius:14px;font-size:12px;cursor:pointer}
+.fbtn.active{background:#2563eb;border-color:#3b82f6;color:#fff}
+#q{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:14px;font-size:12.5px;width:190px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 56px}
+.cross-box{background:rgba(234,88,12,.12);border:1px solid rgba(234,88,12,.35);border-radius:12px;padding:12px 16px;margin-bottom:24px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xchip{background:rgba(234,88,12,.22);padding:3px 10px;border-radius:12px;font-size:12px;color:#fed7aa}
+.section{margin-bottom:40px;scroll-margin-top:76px}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.bar{width:5px;height:22px;background:var(--accent);border-radius:3px}
+.sec-head h2{font-size:20px;font-weight:700}
+.sec-head small{font-size:12.5px;color:var(--muted);font-weight:400;margin-left:6px}
+.sec-cnt{margin-left:auto;font-size:12px;color:#93c5fd;background:var(--soft);padding:3px 10px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px;transition:.18s}
+.card:hover{transform:translateY(-2px);border-color:#475569;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.card.hidden{display:none}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.badge{font-size:11.5px;font-weight:700;color:#fff;padding:2px 9px;border-radius:10px}
+.pub{font-size:11.5px;color:var(--muted)}
+.title{font-size:15px;font-weight:700;line-height:1.45}
+.title a:hover{color:#60a5fa}
+.digest{font-size:13px;color:#cbd5e1;flex:1}
+.reason{font-size:12px;color:#fde68a;background:rgba(245,158,11,.12);border-radius:8px;padding:6px 9px}
+.signals{display:flex;flex-wrap:wrap;gap:5px}
+.sig{font-size:11px;color:#93c5fd;background:rgba(37,99,235,.16);padding:2px 8px;border-radius:8px}
+.card-foot{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding-top:6px;border-top:1px solid rgba(255,255,255,.06)}
+.src{background:var(--soft);padding:2px 8px;border-radius:8px;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrf{font-family:monospace;font-size:11px;opacity:.75}
+.go{margin-left:auto;color:#60a5fa;font-weight:600}
+.empty{color:var(--muted);font-size:13px}
+.foot{max-width:1240px;margin:0 auto;padding:22px 20px 44px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.foot a{color:#60a5fa}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="inner">
+    <span class="tag">OMNIRADAR V4.5 · MULTI-SOURCE + SIMHASH + RRF + LLM WIKI</span>
+    <h1>📡 每日多源行业情报与知识沉淀看板</h1>
+    <p>并发多源采集 → SimHash 语义去重 → RRF 热度融合 → 分层大模型评级与优雅降级 → LLM Wiki 增量编译 & 飞书群增量推送</p>
+    <div class="kpi-row">
+      <div class="kpi"><b>2026-12-11 17:32</b><span>北京时间更新</span></div>
+      <div class="kpi"><b>229 → 90</b><span>原始采集 → 精选展示（去重率 0.9%）</span></div>
+      <div class="kpi"><b>50 条</b><span>S/A 高价值信号（已编译 Wiki 6 篇）</span></div>
+      <div class="kpi"><b>15.84s / ¥0.0000</b><span>运行耗时 / 预估 Token 成本（rule_fallback）</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toolbar">
+  <div class="toolbar-in">
+    <a class="nav-pill" href="#ai" style="--accent:#2563eb">AI 工程与 Agent 前沿 <span class="cnt">30</span></a><a class="nav-pill" href="#media" style="--accent:#d97706">内容运营、直播与增长 <span class="cnt">30</span></a><a class="nav-pill" href="#industry" style="--accent:#059669">行业动态与商业洞察 <span class="cnt">30</span></a>
+    <div class="filters">
+      <button class="fbtn active" data-f="ALL">全部</button>
+      <button class="fbtn" data-f="S">仅 S 级</button>
+      <button class="fbtn" data-f="SA">S + A 级</button>
+      <input id="q" type="search" placeholder="筛选关键词 / 来源..." />
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="cross-box"><b>跨源交叉验证热点：</b><span class="xchip">🔥 chinanews.com.cn（跨 1 源 / 25 条）</span><span class="xchip">🔥 ifanr.com（跨 1 源 / 20 条）</span><span class="xchip">🔥 yunyingpai.com（跨 1 源 / 19 条）</span><span class="xchip">🔥 woshipm.com（跨 1 源 / 15 条）</span><span class="xchip">🔥 bbc.co.uk（跨 1 源 / 14 条）</span><span class="xchip">🔥 geekpark.net（跨 1 源 / 14 条）</span><span class="xchip">🔥 qbitai.com（跨 1 源 / 9 条）</span><span class="xchip">🔥 sspai.com（跨 1 源 / 9 条）</span></div>
+  
+  <section id="ai" class="section">
+    <div class="sec-head" style="--accent:#2563eb">
+      <span class="bar"></span>
+      <h2>AI 工程与 Agent 前沿 <small>AI &amp; Agent Engineering</small></h2>
+      <span class="sec-cnt">30 条</span>
+    </div>
+    <div class="grid">
+      <article class="card" data-grade="S" data-text="[开源项目] wrong-nebula/sculta a 1.2 mb pure-rust 3d modeling engine for ai agents, an inde… github trending" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月3日 周四 02:09</span>
+        </div>
+        <h3 class="title"><a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener noreferrer">[开源项目] wrong-nebula/sculta</a></h3>
+        <p class="digest">A 1.2 MB pure-Rust 3D modeling engine for AI agents, an inde…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">社区热度:19285</span></div>
+        <div class="card-foot">
+          <span class="src">GitHub Trending</span>
+          <span class="rrf">RRF 0.0134</span>
+          <a class="go" href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="万字长文图解 agent 面试题：react、mcp、skills、function call、tools、a2a、workflow 等 大家好，我是小林。 今年，ai 圈子里最火的一个词，毫无疑问就是 agent（智能体）。 打开技术社区，满屏都是 age… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">4月14日 周二 11:49</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7628156003448553506" target="_blank" rel="noopener noreferrer">万字长文图解 Agent 面试题：ReAct、MCP、Skills、Function call、Tools、A2A、Workflow 等</a></h3>
+        <p class="digest">大家好，我是小林。 今年，AI 圈子里最火的一个词，毫无疑问就是 Agent（智能体）。 打开技术社区，满屏都是 Age…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">社区热度:4374</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0120</span>
+          <a class="go" href="https://juejin.cn/post/7628156003448553506" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="前端开发 ai agent 智能体，需要掌握哪些知识？ 大家好，我是双越老师。本文介绍前端人员开发一个 ai agent 需要哪些核心技能，包括 llm 提示词工程 langc… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">9月8日 周一 08:54</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7547330342706921518" target="_blank" rel="noopener noreferrer">前端开发 AI Agent 智能体，需要掌握哪些知识？</a></h3>
+        <p class="digest">大家好，我是双越老师。本文介绍前端人员开发一个 AI Agent 需要哪些核心技能，包括 LLM 提示词工程 langC…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×2</span><span class="sig">社区热度:22168</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0120</span>
+          <a class="go" href="https://juejin.cn/post/7547330342706921518" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="用openclaw搭了16个ai agent，一个人运营13个自媒体平台 大家好，我是孟健。 昨晚9点半，我的16个ai员工同时开工了。 不是夸张。8个平台运营agent在21:30到21:56… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">2月19日 周四 19:17</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7607082524309061672" target="_blank" rel="noopener noreferrer">用OpenClaw搭了16个AI Agent，一个人运营13个自媒体平台</a></h3>
+        <p class="digest">大家好，我是孟健。 昨晚9点半，我的16个AI员工同时开工了。 不是夸张。8个平台运营Agent在21:30到21:56…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span><span class="sig">业务/变现×1</span><span class="sig">社区热度:29672</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0120</span>
+          <a class="go" href="https://juejin.cn/post/7607082524309061672" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="[开源项目] chu-uu/agentdesk 基于 python 和 vue 的多 agent 智能客服工作台，支持意图识别、agent 路由、多轮对话记忆、rag … github trending" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月10日 周四 15:43</span>
+        </div>
+        <h3 class="title"><a href="https://github.com/chu-uu/AgentDesk" target="_blank" rel="noopener noreferrer">[开源项目] chu-uu/AgentDesk</a></h3>
+        <p class="digest">基于 Python 和 Vue 的多 Agent 智能客服工作台，支持意图识别、Agent 路由、多轮对话记忆、RAG …</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">业务/变现×2</span><span class="sig">社区热度:64</span></div>
+        <div class="card-foot">
+          <span class="src">GitHub Trending</span>
+          <span class="rrf">RRF 0.0119</span>
+          <a class="go" href="https://github.com/chu-uu/AgentDesk" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="字节跳动开源 ai agent 框架 agent tars 字节开源了一套 ai agent 框架：agent tars 支持深度研究、电脑操作、文件编辑、mcp。 字节跳动开源 … 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">3月21日 周五 14:03</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7483870074287243303" target="_blank" rel="noopener noreferrer">字节跳动开源 AI Agent 框架 Agent TARS</a></h3>
+        <p class="digest">字节开源了一套 AI Agent 框架：Agent TARS 支持深度研究、电脑操作、文件编辑、MCP。 字节跳动开源 …</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">社区热度:3609</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0118</span>
+          <a class="go" href="https://juejin.cn/post/7483870074287243303" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="[开源项目] raingracklegive/ai-engineering-workshop ai engineering workshop brings together hands-on tutorials a… github trending" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月9日 周三 21:15</span>
+        </div>
+        <h3 class="title"><a href="https://github.com/raingracklegive/AI-Engineering-Workshop" target="_blank" rel="noopener noreferrer">[开源项目] raingracklegive/AI-Engineering-Workshop</a></h3>
+        <p class="digest">AI Engineering Workshop brings together hands-on tutorials a…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×4</span><span class="sig">社区热度:116</span></div>
+        <div class="card-foot">
+          <span class="src">GitHub Trending</span>
+          <span class="rrf">RRF 0.0116</span>
+          <a class="go" href="https://github.com/raingracklegive/AI-Engineering-Workshop" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="[llm-agents]万字长文深度解析agent反思工作流框架reflexion下篇：reflectionagent workflow 本文在llm react工作流程基础上探讨如何构建反思工作流，如何设计scratchpad，如何设计反思的prompt，… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">5月28日 周二 09:27</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7373579100285747209" target="_blank" rel="noopener noreferrer">[LLM-Agents]万字长文深度解析Agent反思工作流框架Reflexion下篇：ReflectionAgent workflow</a></h3>
+        <p class="digest">本文在LLM ReAct工作流程基础上探讨如何构建反思工作流，如何设计scratchpad，如何设计反思的Prompt，…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">社区热度:3538</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0116</span>
+          <a class="go" href="https://juejin.cn/post/7373579100285747209" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="ai圈名词全解：llm、agent、mcp、rag、skill、workflow…… 最近ai圈的新词是不是越冒越多？什么llm、agent、mcp、rag、skill、workflow……看着一堆英文缩写… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">4月14日 周二 20:10</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7628424522786275378" target="_blank" rel="noopener noreferrer">AI圈名词全解：LLM、Agent、MCP、RAG、Skill、Workflow……</a></h3>
+        <p class="digest">最近AI圈的新词是不是越冒越多？什么LLM、Agent、MCP、RAG、Skill、Workflow……看着一堆英文缩写…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×4</span><span class="sig">社区热度:310</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0115</span>
+          <a class="go" href="https://juejin.cn/post/7628424522786275378" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="🔥🔥🔥ai agent从入门到实践：从底层原理到如何从0手搓一个ai 智能体 上周五下午，组里一个平时挺上进的同事跑到我工位旁。 “老大，我那个 agent 又抽风了。”他挠着头，“调了两天 pro… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">4月3日 周五 16:43</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7624357532246507561" target="_blank" rel="noopener noreferrer">🔥🔥🔥AI Agent从入门到实践：从底层原理到如何从0手搓一个AI 智能体</a></h3>
+        <p class="digest">上周五下午，组里一个平时挺上进的同事跑到我工位旁。 “老大，我那个 Agent 又抽风了。”他挠着头，“调了两天 pro…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×2</span><span class="sig">社区热度:13094</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0114</span>
+          <a class="go" href="https://juejin.cn/post/7624357532246507561" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="🚀 从0搞懂 llm 生态：prompt、agent、function call、skill、mcp、rag、workflow… 一文带你入门 本文系统讲解了llm生态核心概念，包括prompt、agent、function calling、skill、mcp、r… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">6月7日 周日 22:41</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7648152309277589544" target="_blank" rel="noopener noreferrer">🚀 从0搞懂 LLM 生态：Prompt、Agent、Function Call、Skill、MCP、RAG、Workflow… 一文带你入门</a></h3>
+        <p class="digest">本文系统讲解了LLM生态核心概念，包括Prompt、Agent、Function Calling、Skill、MCP、R…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×4</span><span class="sig">社区热度:270</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0113</span>
+          <a class="go" href="https://juejin.cn/post/7648152309277589544" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="【最佳实践】anthropic：如何构建有效的 agent anthropic 公司最近发表了一篇博文，对如何构建有效的 llm agent 提供了系统性阐述，并深入探讨了各种 w… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月22日 周日 23:24</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7451194645646475299" target="_blank" rel="noopener noreferrer">【最佳实践】Anthropic：如何构建有效的 Agent</a></h3>
+        <p class="digest">Anthropic 公司最近发表了一篇博文，对如何构建有效的 LLM Agent 提供了系统性阐述，并深入探讨了各种 W…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">社区热度:1781</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0112</span>
+          <a class="go" href="https://juejin.cn/post/7451194645646475299" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="前端视角下认识 ai agent 和 langchain 在过去的一年里，我们见证了大型语言模型（llm）的飞速发展。从 chatgpt 到各种开源模型，它们强大的对话和内容生成… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">2月9日 周一 14:58</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7604039449468895282" target="_blank" rel="noopener noreferrer">前端视角下认识 AI Agent 和 LangChain</a></h3>
+        <p class="digest">在过去的一年里，我们见证了大型语言模型（LLM）的飞速发展。从 ChatGPT 到各种开源模型，它们强大的对话和内容生成…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×2</span><span class="sig">社区热度:8195</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0111</span>
+          <a class="go" href="https://juejin.cn/post/7604039449468895282" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="[开源项目] centipedeintrigue/opencode-coding-agent-toolkit opencode coding agent toolkit refers to an mit-licensed, pro… github trending" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月11日 周五 00:56</span>
+        </div>
+        <h3 class="title"><a href="https://github.com/CentipedeIntrigue/opencode-coding-agent-toolkit" target="_blank" rel="noopener noreferrer">[开源项目] CentipedeIntrigue/opencode-coding-agent-toolkit</a></h3>
+        <p class="digest">OpenCode Coding Agent Toolkit refers to an MIT-licensed, pro…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×4</span><span class="sig">社区热度:17</span></div>
+        <div class="card-foot">
+          <span class="src">GitHub Trending</span>
+          <span class="rrf">RRF 0.0111</span>
+          <a class="go" href="https://github.com/CentipedeIntrigue/opencode-coding-agent-toolkit" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="从workflow到react提升agent智能化水平 本文介绍react框架agent和传统workflow方式之间的区别，顺带说明其依赖的functioncall能力，以及… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">4月18日 周五 20:15</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7494448615240286243" target="_blank" rel="noopener noreferrer">从workflow到ReAct提升Agent智能化水平</a></h3>
+        <p class="digest">本文介绍ReAct框架Agent和传统workflow方式之间的区别，顺带说明其依赖的FunctionCall能力，以及…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">社区热度:1268</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0110</span>
+          <a class="go" href="https://juejin.cn/post/7494448615240286243" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="[开源项目] sarvarbekabdupattoyev/dictator-win open-source hermes ai agent for windows. control apps, files… github trending" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月3日 周四 19:33</span>
+        </div>
+        <h3 class="title"><a href="https://github.com/sarvarbekabdupattoyev/dictator-win" target="_blank" rel="noopener noreferrer">[开源项目] sarvarbekabdupattoyev/dictator-win</a></h3>
+        <p class="digest">Open-source Hermes AI agent for Windows. Control apps, files…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">社区热度:833</span></div>
+        <div class="card-foot">
+          <span class="src">GitHub Trending</span>
+          <span class="rrf">RRF 0.0110</span>
+          <a class="go" href="https://github.com/sarvarbekabdupattoyev/dictator-win" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="llm agent提效进阶1：反思工作流——91%精度大超gpt-4 24% 今天我们将深入llm中4种agent工作流中的反思工作流，反思一种让llm自动执行提供关键反馈的步骤，并自动批评自己的输… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">5月22日 周三 11:13</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7371319684841881611" target="_blank" rel="noopener noreferrer">LLM Agent提效进阶1：反思工作流——91%精度大超GPT-4 24%</a></h3>
+        <p class="digest">今天我们将深入LLM中4种Agent工作流中的反思工作流，反思一种让LLM自动执行提供关键反馈的步骤，并自动批评自己的输…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×2</span><span class="sig">业务/变现×1</span><span class="sig">社区热度:2480</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0109</span>
+          <a class="go" href="https://juejin.cn/post/7371319684841881611" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="2026年前端开发工程师转型ai agent开发工程师全指南 深度剖析前端工程师转型ai agent开发的必要性、可行性及完整路径，通过对比技术栈、分析核心优势、构建知识图谱，为处于… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">4月22日 周三 08:58</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7631007870080073770" target="_blank" rel="noopener noreferrer">2026年前端开发工程师转型AI Agent开发工程师全指南</a></h3>
+        <p class="digest">深度剖析前端工程师转型AI Agent开发的必要性、可行性及完整路径，通过对比技术栈、分析核心优势、构建知识图谱，为处于…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span><span class="sig">社区热度:27582</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0109</span>
+          <a class="go" href="https://juejin.cn/post/7631007870080073770" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="走进 ai agent 如果你刚接触 ai agent，可能会觉得这个概念既熟悉又陌生——熟悉是因为到处都在谈论，陌生是因为很难说清楚它到底是什… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">8月4日 周二 17:42</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7670003108343513122" target="_blank" rel="noopener noreferrer">走进 AI Agent</a></h3>
+        <p class="digest">如果你刚接触 AI Agent，可能会觉得这个概念既熟悉又陌生——熟悉是因为到处都在谈论，陌生是因为很难说清楚它到底是什…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span><span class="sig">社区热度:22694</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0108</span>
+          <a class="go" href="https://juejin.cn/post/7670003108343513122" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="🔥从聊天到干活：三分钟搞懂 llm、agent、rag、skill 面试官:现在大家聊的 llm、agent、rag、function calling、skill 这些你怎么看？ 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">2月23日 周一 18:49</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7608782906941308968" target="_blank" rel="noopener noreferrer">🔥从聊天到干活：三分钟搞懂 LLM、Agent、RAG、Skill</a></h3>
+        <p class="digest">面试官:现在大家聊的 LLM、Agent、RAG、Function Calling、Skill 这些你怎么看？</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×2</span><span class="sig">社区热度:6242</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0107</span>
+          <a class="go" href="https://juejin.cn/post/7608782906941308968" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="[开源项目] mocasus/unprompted art-directed web design engine &amp; anti-slop filter for ai cod… github trending" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">11月29日 周日 23:09</span>
+        </div>
+        <h3 class="title"><a href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener noreferrer">[开源项目] mocasus/unprompted</a></h3>
+        <p class="digest">Art-directed web design engine &amp; anti-slop filter for AI cod…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">社区热度:760</span></div>
+        <div class="card-foot">
+          <span class="src">GitHub Trending</span>
+          <span class="rrf">RRF 0.0107</span>
+          <a class="go" href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="[开源项目] eragritchiegg15-beep/coregold-usdt-vcc-geospatial-ai-agents-multi-api-billing-guide with location intelligence platforms like esri&#x27;s arcgis roll… github trending" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">11月30日 周一 18:42</span>
+        </div>
+        <h3 class="title"><a href="https://github.com/eragritchiegg15-beep/coregold-usdt-vcc-geospatial-ai-agents-multi-api-billing-guide" target="_blank" rel="noopener noreferrer">[开源项目] eragritchiegg15-beep/coregold-usdt-vcc-geospatial-ai-agents-multi-api-billing-guide</a></h3>
+        <p class="digest">With location intelligence platforms like Esri&#x27;s ArcGIS roll…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×4</span><span class="sig">社区热度:71</span></div>
+        <div class="card-foot">
+          <span class="src">GitHub Trending</span>
+          <span class="rrf">RRF 0.0105</span>
+          <a class="go" href="https://github.com/eragritchiegg15-beep/coregold-usdt-vcc-geospatial-ai-agents-multi-api-billing-guide" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="走进 ai agent 第二篇：决定 ai agent 能力上限的关键技术 决定 agent 实际表现的，不只是模型，更是上下文如何组织。从 kv cache 缓存失效机制、skills 渐进式披… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">8月25日 周二 14:25</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7677562804154531890" target="_blank" rel="noopener noreferrer">走进 AI Agent 第二篇：决定 AI Agent 能力上限的关键技术</a></h3>
+        <p class="digest">决定 Agent 实际表现的，不只是模型，更是上下文如何组织。从 KV Cache 缓存失效机制、Skills 渐进式披…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span><span class="sig">社区热度:21089</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0105</span>
+          <a class="go" href="https://juejin.cn/post/7677562804154531890" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="2026年4月github ai开源项目盘点：从skills到agent，ai编程工具的新范式 一、本周github ai项目热度榜 排名 项目 star数 今日新增 核心亮点 1 hermes-agent 62,8… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">4月12日 周日 21:36</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7627396290868019263" target="_blank" rel="noopener noreferrer">2026年4月GitHub AI开源项目盘点：从Skills到Agent，AI编程工具的新范式</a></h3>
+        <p class="digest">一、本周GitHub AI项目热度榜 排名 项目 Star数 今日新增 核心亮点 1 hermes-agent 62,8…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×2</span><span class="sig">社区热度:5222</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0104</span>
+          <a class="go" href="https://juejin.cn/post/7627396290868019263" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="[开源项目] ethanplusai/designtaste agent design skill, website design inspiration gallery, open… github trending" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月3日 周四 16:39</span>
+        </div>
+        <h3 class="title"><a href="https://github.com/ethanplusai/designtaste" target="_blank" rel="noopener noreferrer">[开源项目] ethanplusai/designtaste</a></h3>
+        <p class="digest">Agent design skill, website design inspiration gallery, open…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">社区热度:368</span></div>
+        <div class="card-foot">
+          <span class="src">GitHub Trending</span>
+          <span class="rrf">RRF 0.0103</span>
+          <a class="go" href="https://github.com/ethanplusai/designtaste" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="前端工程师转型 ai agent 工程师：后端能力补全指南 从前端到 ai agent 开发，你需要掌握的后端技能体系与实战路径 本文带你搞懂。 本文从原理到实战带你搞懂，阅读即可… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">3月19日 周四 07:00</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7618456150179643418" target="_blank" rel="noopener noreferrer">前端工程师转型 AI Agent 工程师：后端能力补全指南</a></h3>
+        <p class="digest">从前端到 AI Agent 开发，你需要掌握的后端技能体系与实战路径 本文带你搞懂。 本文从原理到实战带你搞懂，阅读即可…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span><span class="sig">社区热度:20364</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0103</span>
+          <a class="go" href="https://juejin.cn/post/7618456150179643418" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="[开源项目] sai2fast/zword the reverse engineering engine built for ai agents. decompil… github trending" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月7日 周一 14:58</span>
+        </div>
+        <h3 class="title"><a href="https://github.com/sai2fast/zword" target="_blank" rel="noopener noreferrer">[开源项目] sai2fast/zword</a></h3>
+        <p class="digest">The reverse engineering engine built for AI agents. Decompil…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×2</span><span class="sig">社区热度:2629</span></div>
+        <div class="card-foot">
+          <span class="src">GitHub Trending</span>
+          <span class="rrf">RRF 0.0102</span>
+          <a class="go" href="https://github.com/sai2fast/zword" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="2026 年从 0 开发 ai agent 需要的 10 个技能 大家好，我是双越。wangeditor 作者，前百度 滴滴 资深前端工程师，慕课网金牌讲师，pmp，前端面试派 作者。本… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">6月9日 周二 08:37</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7648894966207152180" target="_blank" rel="noopener noreferrer">2026 年从 0 开发 AI Agent 需要的 10 个技能</a></h3>
+        <p class="digest">大家好，我是双越。wangEditor 作者，前百度 滴滴 资深前端工程师，慕课网金牌讲师，PMP，前端面试派 作者。本…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span><span class="sig">社区热度:15483</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0101</span>
+          <a class="go" href="https://juejin.cn/post/7648894966207152180" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="[开源项目] quarklocksmithdetect/ai-engineering-lab ai engineering lab collects tutorials and example projects f… github trending" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月9日 周三 21:15</span>
+        </div>
+        <h3 class="title"><a href="https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab" target="_blank" rel="noopener noreferrer">[开源项目] QuarkLocksmithDetect/AI-Engineering-Lab</a></h3>
+        <p class="digest">AI Engineering Lab collects tutorials and example projects f…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">社区热度:124</span></div>
+        <div class="card-foot">
+          <span class="src">GitHub Trending</span>
+          <span class="rrf">RRF 0.0100</span>
+          <a class="go" href="https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="ai agent 框架大盘点：coze、dify 到 langchain，哪款是你的菜？ 目录 开篇：agent 炙手可热的背景与挑战 part1：agent 框架入门区（面向产品/前端/运营） 🧱 coze：… 掘金" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">6月4日 周三 17:41</span>
+        </div>
+        <h3 class="title"><a href="https://juejin.cn/post/7511903601452777481" target="_blank" rel="noopener noreferrer">AI Agent 框架大盘点：Coze、Dify 到 LangChain，哪款是你的菜？</a></h3>
+        <p class="digest">目录 开篇：Agent 炙手可热的背景与挑战 Part1：Agent 框架入门区（面向产品/前端/运营） 🧱 Coze：…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span><span class="sig">业务/变现×1</span><span class="sig">社区热度:5376</span></div>
+        <div class="card-foot">
+          <span class="src">掘金</span>
+          <span class="rrf">RRF 0.0098</span>
+          <a class="go" href="https://juejin.cn/post/7511903601452777481" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article></div>
+  </section>
+  <section id="media" class="section">
+    <div class="sec-head" style="--accent:#d97706">
+      <span class="bar"></span>
+      <h2>内容运营、直播与增长 <small>Operations &amp; Growth</small></h2>
+      <span class="sec-cnt">30 条</span>
+    </div>
+    <div class="grid">
+      <article class="card" data-grade="S" data-text="ai知识库别拿去管研发进度，这两件事从根上就是反的 开发用ai自动写知识库还能顺带改进度看板？听着很美，但真放进团队两周就得翻车。本文用一个后端开发普通的一周，拆解为什么知… 人人都是产品经理" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月11日 周五 14:28</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6508887.html" target="_blank" rel="noopener noreferrer">AI知识库别拿去管研发进度，这两件事从根上就是反的</a></h3>
+        <p class="digest">开发用AI自动写知识库还能顺带改进度看板？听着很美，但真放进团队两周就得翻车。本文用一个后端开发普通的一周，拆解为什么知…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0095</span>
+          <a class="go" href="https://www.woshipm.com/ai/6508887.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="S" data-text="ai功能灰度上线，真不是拨个开关那么简单 5% 灰度跑得漂亮，放到 50% 却三天炸锅——账单翻十倍、投诉反超上线前。问题不在代码，而在把传统功能的开关思维照搬到… 人人都是产品经理" style="--accent:#dc2626">
+        <div class="card-top">
+          <span class="badge" style="background:#dc2626">S · 可复用实操</span>
+          <span class="pub">12月11日 周五 15:52</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/pd/6509157.html" target="_blank" rel="noopener noreferrer">AI功能灰度上线，真不是拨个开关那么简单</a></h3>
+        <p class="digest">5% 灰度跑得漂亮，放到 50% 却三天炸锅——账单翻十倍、投诉反超上线前。问题不在代码，而在把传统功能的开关思维照搬到…</p>
+        <div class="reason">💡 含可复用实操/开源架构信号且关注度高（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×2</span><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0085</span>
+          <a class="go" href="https://www.woshipm.com/pd/6509157.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="notion 创始人：ai 时代最大的缺口，已经不在模型本身了 notion 一半页面已经由 agent 生成，外部 mcp 调用一年涨 60 倍。ivan zhao 把研发、产品、设… 人人都是产品经理" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 14:51</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6508863.html" target="_blank" rel="noopener noreferrer">Notion 创始人：AI 时代最大的缺口，已经不在模型本身了</a></h3>
+        <p class="digest">Notion 一半页面已经由 agent 生成，外部 MCP 调用一年涨 60 倍。Ivan Zhao 把研发、产品、设…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×3</span></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0085</span>
+          <a class="go" href="https://www.woshipm.com/ai/6508863.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="都在做 personal agent，那产品的交互还需要做吗？ 当技术负责人用 cursor 十分钟跑出一个能用的版本，两星期打磨的 17 屏高保真瞬间失去意义。本文记录一位产品经理在… 人人都是产品经理" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 15:50</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/share/6509154.html" target="_blank" rel="noopener noreferrer">都在做 Personal Agent，那产品的交互还需要做吗？</a></h3>
+        <p class="digest">当技术负责人用 Cursor 十分钟跑出一个能用的版本，两星期打磨的 17 屏高保真瞬间失去意义。本文记录一位产品经理在…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0079</span>
+          <a class="go" href="https://www.woshipm.com/share/6509154.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="从「个人辅助」到「组织进化」：拆解百度智能云的五级能力模型与底层算盘 百度智能云把企业智能体分成 l1 到 l5 五级，并给出跨级所需的全栈底座与沙箱管控。文章拆解这张路线图背后的算盘：当模… 人人都是产品经理" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 14:53</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6508933.html" target="_blank" rel="noopener noreferrer">从「个人辅助」到「组织进化」：拆解百度智能云的五级能力模型与底层算盘</a></h3>
+        <p class="digest">百度智能云把企业智能体分成 L1 到 L5 五级，并给出跨级所需的全栈底座与沙箱管控。文章拆解这张路线图背后的算盘：当模…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×2</span></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0077</span>
+          <a class="go" href="https://www.woshipm.com/ai/6508933.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="四家上市公司超亿元押注，打造机器人“物理 claude code” 逻辑起源拿到超亿元天使轮，禾赛领投，要做机器人的「物理 claude code」：不写死轨迹，靠物理反馈现场生成与纠偏。… 人人都是产品经理" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 14:50</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6508859.html" target="_blank" rel="noopener noreferrer">四家上市公司超亿元押注，打造机器人“物理 Claude Code”</a></h3>
+        <p class="digest">逻辑起源拿到超亿元天使轮，禾赛领投，要做机器人的「物理 Claude Code」：不写死轨迹，靠物理反馈现场生成与纠偏。…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×2</span></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0076</span>
+          <a class="go" href="https://www.woshipm.com/ai/6508859.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="聊聊ai产品的「伪需求」：为什么豆包能干掉学习机？ 豆包被家长架在书桌边当“电子德华”，免费顺手接管陪读场景，让传统学习硬件厂商直冒冷汗。本文从这一野路子用法切入，拆解ai… 人人都是产品经理" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 15:53</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6509166.html" target="_blank" rel="noopener noreferrer">聊聊AI产品的「伪需求」：为什么豆包能干掉学习机？</a></h3>
+        <p class="digest">豆包被家长架在书桌边当“电子德华”，免费顺手接管陪读场景，让传统学习硬件厂商直冒冷汗。本文从这一野路子用法切入，拆解AI…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0075</span>
+          <a class="go" href="https://www.woshipm.com/ai/6509166.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="我去小红书评论区收集了这些赚钱的ai活 作者把小红书一篇笔记下一千四百七十七条 ai 副业评论逐条读完，真正说清自己挣了多少、成本和时间也都对得上账的只有两个。… 人人都是产品经理" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 15:08</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6508943.html" target="_blank" rel="noopener noreferrer">我去小红书评论区收集了这些赚钱的AI活</a></h3>
+        <p class="digest">作者把小红书一篇笔记下一千四百七十七条 AI 副业评论逐条读完，真正说清自己挣了多少、成本和时间也都对得上账的只有两个。…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0068</span>
+          <a class="go" href="https://www.woshipm.com/ai/6508943.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="gpt-6.3进入发布倒计时，神秘代码代号曝光！ 社区爆料称gpt-6.3将在凌晨上线，代号astra与sol，但没有正式公告。文章把发布时间猜测、第三方视觉演示与ope… 人人都是产品经理" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 14:27</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6508776.html" target="_blank" rel="noopener noreferrer">GPT-6.3进入发布倒计时，神秘代码代号曝光！</a></h3>
+        <p class="digest">社区爆料称GPT-6.3将在凌晨上线，代号Astra与Sol，但没有正式公告。文章把发布时间猜测、第三方视觉演示与Ope…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0067</span>
+          <a class="go" href="https://www.woshipm.com/ai/6508776.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="personal agent这一波，腾讯真得把握住了 chatgpt 把 dot 放到底栏，meta 有 muse，personal agent 正在成为 ai 竞 […] 运营派" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 09:48</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072614.html" target="_blank" rel="noopener noreferrer">Personal Agent这一波，腾讯真得把握住了</a></h3>
+        <p class="digest">ChatGPT 把 Dot 放到底栏，Meta 有 Muse，Personal Agent 正在成为 AI 竞 […]</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0059</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072614.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="千问办公餐饮版上线，阿里用agent连接整盘生意 餐饮连锁的扩张靠复制，可渠道一多，数据汇总和异常识别就全压在人工上。千问办公发布餐饮版，原生打通淘宝闪购、客如 […] 运营派" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 09:03</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072610.html" target="_blank" rel="noopener noreferrer">千问办公餐饮版上线，阿里用Agent连接整盘生意</a></h3>
+        <p class="digest">餐饮连锁的扩张靠复制，可渠道一多，数据汇总和异常识别就全压在人工上。千问办公发布餐饮版，原生打通淘宝闪购、客如 […]</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0059</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072610.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="量贩零食已经这么便宜，为什么还有人愿意为新鲜零食买单？ 量贩零食把价格打到谷底，金粒门们却凭“新鲜”火到商场限流。本文拆解新鲜零食的需求重组、宽类窄品与短保供应链，看 […] 运营派" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 08:32</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/product-operation/1072526.html" target="_blank" rel="noopener noreferrer">量贩零食已经这么便宜，为什么还有人愿意为新鲜零食买单？</a></h3>
+        <p class="digest">量贩零食把价格打到谷底，金粒门们却凭“新鲜”火到商场限流。本文拆解新鲜零食的需求重组、宽类窄品与短保供应链，看 […]</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0058</span>
+          <a class="go" href="https://www.yunyingpai.com/product-operation/1072526.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="6人团队做personal agent，霸榜韩国总榜10多天了 6 人团队做的 personal agent「pickle」在韩国 ios 与 google play 总榜霸 […] 运营派" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月10日 周四 15:03</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072568.html" target="_blank" rel="noopener noreferrer">6人团队做Personal Agent，霸榜韩国总榜10多天了</a></h3>
+        <p class="digest">6 人团队做的 Personal Agent「Pickle」在韩国 iOS 与 Google Play 总榜霸 […]</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0051</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072568.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="这届年轻人，开始给游戏角色找“站姐” 一群人不急着通关，先忙着捏脸、搭配、找场景，拍不出满意的效果就花钱请人代拍。从《燕云十六声》玩家在闲鱼花 72 […] 运营派" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月10日 周四 15:43</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072583.html" target="_blank" rel="noopener noreferrer">这届年轻人，开始给游戏角色找“站姐”</a></h3>
+        <p class="digest">一群人不急着通关，先忙着捏脸、搭配、找场景，拍不出满意的效果就花钱请人代拍。从《燕云十六声》玩家在闲鱼花 72 […]</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0051</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072583.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="内容、媒介、投手、电商各自完成了kpi，为什么小红书生意盘还是亏的？ 老板盯 roi，产品盯新品成功率，内容盯爆款率，媒介盯达人报价，投手盯出价，电商盯进店转化。六个岗位的 kpi […] 运营派" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月10日 周四 14:42</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072539.html" target="_blank" rel="noopener noreferrer">内容、媒介、投手、电商各自完成了KPI，为什么小红书生意盘还是亏的？</a></h3>
+        <p class="digest">老板盯 ROI，产品盯新品成功率，内容盯爆款率，媒介盯达人报价，投手盯出价，电商盯进店转化。六个岗位的 KPI […]</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0050</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072539.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="kataris打造二次元ai互动小说，随时生成专属剧情插画 pixai 用 1600 万注册用户的绘画底子做了款二次元互动小说 kataris：读者能改旁白、随时生成专属 cg，还… 人人都是产品经理" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 15:10</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6508992.html" target="_blank" rel="noopener noreferrer">Kataris打造二次元AI互动小说，随时生成专属剧情插画</a></h3>
+        <p class="digest">PixAI 用 1600 万注册用户的绘画底子做了款二次元互动小说 Kataris：读者能改旁白、随时生成专属 CG，还…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0064</span>
+          <a class="go" href="https://www.woshipm.com/ai/6508992.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="workbuddy远程控制，悄悄下线后，终于又回来了 workbuddy 十月份上线的「远程控制」曾在用户不知情时下线，后台留言一片惋惜。十一月它悄悄回来了，版本从 v1.0… 人人都是产品经理" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 15:10</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6508981.html" target="_blank" rel="noopener noreferrer">WorkBuddy远程控制，悄悄下线后，终于又回来了</a></h3>
+        <p class="digest">WorkBuddy 十月份上线的「远程控制」曾在用户不知情时下线，后台留言一片惋惜。十一月它悄悄回来了，版本从 V1.0…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0063</span>
+          <a class="go" href="https://www.woshipm.com/ai/6508981.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="杭州7个人，没有办公室，靠一款健康 app 做到了年收入上千万元 杭州一家七个人的公司，没有办公室，把一款 apple watch 健康 app 做到年收入上千万、十万人付年费。创始人不… 人人都是产品经理" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 15:09</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/chuangye/6509005.html" target="_blank" rel="noopener noreferrer">杭州7个人，没有办公室，靠一款健康 App 做到了年收入上千万元</a></h3>
+        <p class="digest">杭州一家七个人的公司，没有办公室，把一款 Apple Watch 健康 App 做到年收入上千万、十万人付年费。创始人不…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0063</span>
+          <a class="go" href="https://www.woshipm.com/chuangye/6509005.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="终于找到了打折的minimax m4和glm5.4，狠狠测一下 讯飞星辰把 minimax m4 和 glm 5.4 放上同一张 7 折预存卡，充 700 得 1000，额度永久有效。… 人人都是产品经理" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 15:08</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6508965.html" target="_blank" rel="noopener noreferrer">终于找到了打折的MiniMax M4和GLM5.4，狠狠测一下</a></h3>
+        <p class="digest">讯飞星辰把 MiniMax M4 和 GLM 5.4 放上同一张 7 折预存卡，充 700 得 1000，额度永久有效。…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0063</span>
+          <a class="go" href="https://www.woshipm.com/ai/6508965.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="openai新模型藏不住了！gpt-6.3实测曝光：速度更快 成本不到对手一半 amp cli 里冒出 gpt-saffron 和 gpt-marigold 两个代号，被猜是还没发布的 gpt-6.3… 人人都是产品经理" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 14:49</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/ai/6508849.html" target="_blank" rel="noopener noreferrer">OpenAI新模型藏不住了！GPT-6.3实测曝光：速度更快 成本不到对手一半</a></h3>
+        <p class="digest">Amp CLI 里冒出 GPT-Saffron 和 GPT-Marigold 两个代号，被猜是还没发布的 GPT-6.3…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0060</span>
+          <a class="go" href="https://www.woshipm.com/ai/6508849.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="小红书正在发生的4个变化，一定要提前布局！ 小红书今年四个变化：九字以上搜索词环比涨 17%、素人内容可授权投聚光、ai 重构搜索、用户决策周期从 67 天拉到 9… 人人都是产品经理" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 14:38</span>
+        </div>
+        <h3 class="title"><a href="https://www.woshipm.com/share/6508877.html" target="_blank" rel="noopener noreferrer">小红书正在发生的4个变化，一定要提前布局！</a></h3>
+        <p class="digest">小红书今年四个变化：九字以上搜索词环比涨 17%、素人内容可授权投聚光、AI 重构搜索、用户决策周期从 67 天拉到 9…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">人人都是产品经理</span>
+          <span class="rrf">RRF 0.0059</span>
+          <a class="go" href="https://www.woshipm.com/share/6508877.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="things 没有 windows 客户端怎么办？这是我的跨生态解决方案 matrix首页推荐matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选… 少数派" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 15:00</span>
+        </div>
+        <h3 class="title"><a href="https://sspai.com/post/84834" target="_blank" rel="noopener noreferrer">Things 没有 Windows 客户端怎么办？这是我的跨生态解决方案</a></h3>
+        <p class="digest">Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">少数派</span>
+          <span class="rrf">RRF 0.0059</span>
+          <a class="go" href="https://sspai.com/post/84834" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="当ai开始替你花钱，谁来保护你的钱包？ 灵光 app 接入支付宝 ai 付，说一句话就能点一杯咖啡，全程不用打开瑞幸。支付入口正从 app 挪进对话里 […] 运营派" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 14:39</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072638.html" target="_blank" rel="noopener noreferrer">当AI开始替你花钱，谁来保护你的钱包？</a></h3>
+        <p class="digest">灵光 App 接入支付宝 AI 付，说一句话就能点一杯咖啡，全程不用打开瑞幸。支付入口正从 App 挪进对话里 […]</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0055</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072638.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="丑狐、胖蛙、穿回北宋：ai剧的胜负，拼的是角色和创意 《丑狐》的主角长着吊梢眉和倒三角眼，这样一张脸放在ai短剧通行的审美里大概连配角都混不上，偏偏它成了今年11月 […] 运营派" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 12:34</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072626.html" target="_blank" rel="noopener noreferrer">丑狐、胖蛙、穿回北宋：AI剧的胜负，拼的是角色和创意</a></h3>
+        <p class="digest">《丑狐》的主角长着吊梢眉和倒三角眼，这样一张脸放在AI短剧通行的审美里大概连配角都混不上，偏偏它成了今年11月 […]</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0052</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072626.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="从商业广告到动画短片，登顶aa榜单的agnes 都能一轮直出了 agnes video 3.0 preview在aa文生视频盲测以1178 elo登顶，比上一版高79分。文章 […] 运营派" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 11:34</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072628.html" target="_blank" rel="noopener noreferrer">从商业广告到动画短片，登顶AA榜单的Agnes 都能一轮直出了</a></h3>
+        <p class="digest">Agnes Video 3.0 Preview在AA文生视频盲测以1178 Elo登顶，比上一版高79分。文章 […]</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0052</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072628.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="头脑风暴之父奥斯本｜19条“创造力可习得”的集体创意法则 奥斯本 1939 年把头脑风暴搬进 bbdo 的会议室，1953 年《应用想象力》销量一度超过圣经。他认定创造 […] 运营派" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 10:19</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/market/1072616.html" target="_blank" rel="noopener noreferrer">头脑风暴之父奥斯本｜19条“创造力可习得”的集体创意法则</a></h3>
+        <p class="digest">奥斯本 1939 年把头脑风暴搬进 BBDO 的会议室，1953 年《应用想象力》销量一度超过圣经。他认定创造 […]</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0051</span>
+          <a class="go" href="https://www.yunyingpai.com/market/1072616.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="巨头收权ai：阿里押办公，字节追sota 阿里把千问办公、钉钉、qoder、瓴羊整合成企业 ai 事业部，直接向吴泳铭汇报；字节则由梁汝波亲自接手 se […] 运营派" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 09:22</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072603.html" target="_blank" rel="noopener noreferrer">巨头收权AI：阿里押办公，字节追SOTA</a></h3>
+        <p class="digest">阿里把千问办公、钉钉、Qoder、瓴羊整合成企业 AI 事业部，直接向吴泳铭汇报；字节则由梁汝波亲自接手 Se […]</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0051</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072603.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="ai 时代，孩子还需要培养阅读能力吗？ 人会选择最省力的路径。那时，不仅是 ai 的工作原理，连 ai 的工作产出本身，也将变成「黑箱」。 查看全文 少数派" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 10:45</span>
+        </div>
+        <h3 class="title"><a href="https://sspai.com/post/118462" target="_blank" rel="noopener noreferrer">AI 时代，孩子还需要培养阅读能力吗？</a></h3>
+        <p class="digest">人会选择最省力的路径。那时，不仅是 AI 的工作原理，连 AI 的工作产出本身，也将变成「黑箱」。 查看全文</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">少数派</span>
+          <span class="rrf">RRF 0.0051</span>
+          <a class="go" href="https://sspai.com/post/118462" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="马天宇重聊父亲，傅园慧认领“巨婴”，视频播客为何总能让人放下防备？ 易立竞的对谈节目播到第四期，来宾第一次讲清父亲离世后一直没解开的自责，评论区几乎变成心理学研讨会，单期播放量 […] 运营派" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 08:42</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072612.html" target="_blank" rel="noopener noreferrer">马天宇重聊父亲，傅园慧认领“巨婴”，视频播客为何总能让人放下防备？</a></h3>
+        <p class="digest">易立竞的对谈节目播到第四期，来宾第一次讲清父亲离世后一直没解开的自责，评论区几乎变成心理学研讨会，单期播放量 […]</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0049</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072612.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="千问办公上线餐饮版：这是要换竞争玩法？ 千问办公上线餐饮版，打通淘宝闪购、客如云等平台，商家一句话就能调数据、出报告；首批八大专家套件覆盖选址、外卖、 […] 运营派" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月10日 周四 17:49</span>
+        </div>
+        <h3 class="title"><a href="https://www.yunyingpai.com/news/1072581.html" target="_blank" rel="noopener noreferrer">千问办公上线餐饮版：这是要换竞争玩法？</a></h3>
+        <p class="digest">千问办公上线餐饮版，打通淘宝闪购、客如云等平台，商家一句话就能调数据、出报告；首批八大专家套件覆盖选址、外卖、 […]</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">运营派</span>
+          <span class="rrf">RRF 0.0046</span>
+          <a class="go" href="https://www.yunyingpai.com/news/1072581.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article></div>
+  </section>
+  <section id="industry" class="section">
+    <div class="sec-head" style="--accent:#059669">
+      <span class="bar"></span>
+      <h2>行业动态与商业洞察 <small>Industry &amp; Business</small></h2>
+      <span class="sec-cnt">30 条</span>
+    </div>
+    <div class="grid">
+      <article class="card" data-grade="A" data-text="快手安全中心：警惕这5类高发诈骗，近半年永封涉诈账号52万个 “居家做手工，轻松赚佣金”“客服协助关闭扣费”“红娘介绍优质对象”……这些看似平常的信息，可能成为诈骗分子引流、实施诈骗… 中新网·财经" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 17:25</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10747004.shtml" target="_blank" rel="noopener noreferrer">快手安全中心：警惕这5类高发诈骗，近半年永封涉诈账号52万个</a></h3>
+        <p class="digest">“居家做手工，轻松赚佣金”“客服协助关闭扣费”“红娘介绍优质对象”……这些看似平常的信息，可能成为诈骗分子引流、实施诈骗…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0076</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10747004.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="中国电商物流指数连续四个月环比上升 央视网消息(新闻联播)：中国物流与采购联合会12月10日发布，11月份中国电商物流指数为112.3点，环比回升0.2点。… 中新网·财经" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 16:52</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746969.shtml" target="_blank" rel="noopener noreferrer">中国电商物流指数连续四个月环比上升</a></h3>
+        <p class="digest">央视网消息(新闻联播)：中国物流与采购联合会12月10日发布，11月份中国电商物流指数为112.3点，环比回升0.2点。…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0072</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746969.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="安卓秒变steam掌机！教你把pc游戏放进口袋 最近，开源项目 droiddeck 在 github 上火了。它基于 valve 的兼容层，让安卓手机和平板在本地直接运… 爱范儿" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月9日 周三 11:06</span>
+        </div>
+        <h3 class="title"><a href="https://www.ifanr.com/1699851?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">安卓秒变Steam掌机！教你把PC游戏放进口袋</a></h3>
+        <p class="digest">最近，开源项目 DroidDeck 在 GitHub 上火了。它基于 Valve 的兼容层，让安卓手机和平板在本地直接运…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">实操/架构×1</span><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">爱范儿</span>
+          <span class="rrf">RRF 0.0058</span>
+          <a class="go" href="https://www.ifanr.com/1699851?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="早报｜明年全球手机出货或跌破10亿部/苹果靠macbook neo登顶美国pc榜/gta6获ign年度游戏 · 三家音乐出版商重提侵权指控，称 anthropic ceo 参与下载盗版书 · 小米 18 标准版发布，双 2 亿影… 爱范儿" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月11日 周五 08:10</span>
+        </div>
+        <h3 class="title"><a href="https://www.ifanr.com/1700325?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">早报｜明年全球手机出货或跌破10亿部/苹果靠MacBook Neo登顶美国PC榜/GTA6获IGN年度游戏</a></h3>
+        <p class="digest">· 三家音乐出版商重提侵权指控，称 Anthropic CEO 参与下载盗版书 · 小米 18 标准版发布，双 2 亿影…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">爱范儿</span>
+          <span class="rrf">RRF 0.0055</span>
+          <a class="go" href="https://www.ifanr.com/1700325?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="A" data-text="nvidia cuts jensen huang&#x27;s pay to $1 and warns of potential fines after alleged china spy scandal huang&#x27;s conduct has led to several investigations into nvidi… bbc tech" style="--accent:#ea580c">
+        <div class="card-top">
+          <span class="badge" style="background:#ea580c">A · 高价值洞见</span>
+          <span class="pub">12月10日 周四 18:10</span>
+        </div>
+        <h3 class="title"><a href="https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Nvidia cuts Jensen Huang&#x27;s pay to $1 and warns of potential fines after alleged China spy scandal</a></h3>
+        <p class="digest">Huang&#x27;s conduct has led to several investigations into Nvidi…</p>
+        <div class="reason">💡 具行业方法论或跨源热度信号，值得跟进（规则降级评定）</div>
+        <div class="signals"><span class="sig">业务/变现×1</span></div>
+        <div class="card-foot">
+          <span class="src">BBC Tech</span>
+          <span class="rrf">RRF 0.0054</span>
+          <a class="go" href="https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="harry, meghan and ex-pms&#x27; passports appear to have been exposed in breach the security researcher at the centre of the breach says he … bbc tech" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 17:32</span>
+        </div>
+        <h3 class="title"><a href="https://www.bbc.co.uk/news/articles/c3n0lvylpgevo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Harry, Meghan and ex-PMs&#x27; passports appear to have been exposed in breach</a></h3>
+        <p class="digest">The security researcher at the centre of the breach says he …</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">BBC Tech</span>
+          <span class="rrf">RRF 0.0074</span>
+          <a class="go" href="https://www.bbc.co.uk/news/articles/c3n0lvylpgevo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="新疆铁路年内疆煤外运量首次突破1亿吨 中新社乌鲁木齐12月11日电 (苟继鹏 吴奇)记者11日从中国铁路乌鲁木齐局集团有限公司获悉，截至10日17时，新疆铁路… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 17:16</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746992.shtml" target="_blank" rel="noopener noreferrer">新疆铁路年内疆煤外运量首次突破1亿吨</a></h3>
+        <p class="digest">中新社乌鲁木齐12月11日电 (苟继鹏 吴奇)记者11日从中国铁路乌鲁木齐局集团有限公司获悉，截至10日17时，新疆铁路…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0072</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746992.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="奋进“两个攀升”·新观察丨产业蝶变 向新攀高 在山西，“一块煤”正被赋予多种不同的形态，助力资源大省立足优势、释放潜能，推动煤炭产业由低端向高端、煤炭产品由初级燃料向… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 17:23</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10747003.shtml" target="_blank" rel="noopener noreferrer">奋进“两个攀升”·新观察丨产业蝶变 向新攀高</a></h3>
+        <p class="digest">在山西，“一块煤”正被赋予多种不同的形态，助力资源大省立足优势、释放潜能，推动煤炭产业由低端向高端、煤炭产品由初级燃料向…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0070</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10747003.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="中国新发展为世界提供新机遇！“入世”25周年我国交出亮眼成绩单 国务院新闻办公室昨天(10日)举行新闻发布会，介绍中国加入世贸组织25周年有关情况。 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 17:26</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10747006.shtml" target="_blank" rel="noopener noreferrer">中国新发展为世界提供新机遇！“入世”25周年我国交出亮眼成绩单</a></h3>
+        <p class="digest">国务院新闻办公室昨天(10日)举行新闻发布会，介绍中国加入世贸组织25周年有关情况。</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0069</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10747006.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="2026年全国粮食单产首次突破400公斤 新华社北京12月11日电(记者邹雨沁、王雨萧)国家统计局11日发布数据显示，2026年，全国粮食总产量14446.9亿斤… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:48</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746964.shtml" target="_blank" rel="noopener noreferrer">2026年全国粮食单产首次突破400公斤</a></h3>
+        <p class="digest">新华社北京12月11日电(记者邹雨沁、王雨萧)国家统计局11日发布数据显示，2026年，全国粮食总产量14446.9亿斤…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0069</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746964.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="claude 之父卷入「窃书」丑闻，柯达却想给人类文明留份「底稿」 我们总要为后人留下一条能够溯流而上的路。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一… 爱范儿" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:56</span>
+        </div>
+        <h3 class="title"><a href="https://www.ifanr.com/1700605?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">Claude 之父卷入「窃书」丑闻，柯达却想给人类文明留份「底稿」</a></h3>
+        <p class="digest">我们总要为后人留下一条能够溯流而上的路。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">爱范儿</span>
+          <span class="rrf">RRF 0.0068</span>
+          <a class="go" href="https://www.ifanr.com/1700605?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="一个“新”字连起今年明年经济工作重点 12月9日至10日，中央经济工作会议在北京举行。会议指出，今年以来，我国经济稳健前行，动能向新、结构向优态势更趋明显，新… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:36</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746942.shtml" target="_blank" rel="noopener noreferrer">一个“新”字连起今年明年经济工作重点</a></h3>
+        <p class="digest">12月9日至10日，中央经济工作会议在北京举行。会议指出，今年以来，我国经济稳健前行，动能向新、结构向优态势更趋明显，新…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0068</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746942.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="湖北建立网络餐饮“互联网+ai监管”系统 中新网武汉12月11日电 (记者 武一力)记者从湖北省政府新闻办11日召开的新闻发布会上获悉，目前该省网络餐饮主体超10… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:34</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746943.shtml" target="_blank" rel="noopener noreferrer">湖北建立网络餐饮“互联网+AI监管”系统</a></h3>
+        <p class="digest">中新网武汉12月11日电 (记者 武一力)记者从湖北省政府新闻办11日召开的新闻发布会上获悉，目前该省网络餐饮主体超10…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0068</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746943.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="电影贺岁档票房超5亿 岁末大银幕等着你！ 曹岩说说丨电影贺岁档票房超5亿 岁末大银幕等着你！ 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:57</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746970.shtml" target="_blank" rel="noopener noreferrer">电影贺岁档票房超5亿 岁末大银幕等着你！</a></h3>
+        <p class="digest">曹岩说说丨电影贺岁档票房超5亿 岁末大银幕等着你！</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0067</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746970.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="我国牵头制定的全球首个法定数字货币iso国际标准发布 中新网12月11日电 据中国人民银行网站消息，由我国牵头制定的全球首个法定数字货币iso国际标准--《数字货币硬件钱包安… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:32</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746917.shtml" target="_blank" rel="noopener noreferrer">我国牵头制定的全球首个法定数字货币ISO国际标准发布</a></h3>
+        <p class="digest">中新网12月11日电 据中国人民银行网站消息，由我国牵头制定的全球首个法定数字货币ISO国际标准--《数字货币硬件钱包安…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0066</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746917.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="从字里行间读懂中国经济运行逻辑 如果说，要了解明年中国经济怎么干，有一篇文章不能不看，就是中央经济工作会议闭幕后发布的新闻稿。逐字逐句读完，不光能看清明… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:32</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746940.shtml" target="_blank" rel="noopener noreferrer">从字里行间读懂中国经济运行逻辑</a></h3>
+        <p class="digest">如果说，要了解明年中国经济怎么干，有一篇文章不能不看，就是中央经济工作会议闭幕后发布的新闻稿。逐字逐句读完，不光能看清明…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0066</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746940.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="海南洋浦：今年前10月粮食进口超160万吨 中新网海口12月11日电 (记者 王晓斌)海南洋浦保税港区发展局副局长左俊辉10日在新闻发布会上介绍，通过完善进境粮食等… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:09</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746915.shtml" target="_blank" rel="noopener noreferrer">海南洋浦：今年前10月粮食进口超160万吨</a></h3>
+        <p class="digest">中新网海口12月11日电 (记者 王晓斌)海南洋浦保税港区发展局副局长左俊辉10日在新闻发布会上介绍，通过完善进境粮食等…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0066</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746915.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="打造消费新场景 激发冬季消费活力 入冬以来，各地因地制宜打造一系列消费新场景新体验新举措，持续激发冬季消费新活力。 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:50</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746966.shtml" target="_blank" rel="noopener noreferrer">打造消费新场景 激发冬季消费活力</a></h3>
+        <p class="digest">入冬以来，各地因地制宜打造一系列消费新场景新体验新举措，持续激发冬季消费新活力。</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0065</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746966.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="把六个座位换成六个气缸，宝马 m240i 才是「理想的家」 汽车市场也需要一台「理光 gr」。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为… 爱范儿" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:24</span>
+        </div>
+        <h3 class="title"><a href="https://www.ifanr.com/1700562?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">把六个座位换成六个气缸，宝马 M240i 才是「理想的家」</a></h3>
+        <p class="digest">汽车市场也需要一台「理光 GR」。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">爱范儿</span>
+          <span class="rrf">RRF 0.0064</span>
+          <a class="go" href="https://www.ifanr.com/1700562?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="粤港澳大湾区创投年度大会举办 近500个创业项目参赛 中新网深圳12月11日电 (记者 索有为)2026粤港澳大湾区创投年度大会暨北大汇丰-剑桥嘉治全球创新创业大赛总决赛10… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:02</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746903.shtml" target="_blank" rel="noopener noreferrer">粤港澳大湾区创投年度大会举办 近500个创业项目参赛</a></h3>
+        <p class="digest">中新网深圳12月11日电 (记者 索有为)2026粤港澳大湾区创投年度大会暨北大汇丰-剑桥嘉治全球创新创业大赛总决赛10…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0063</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746903.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="新疆兵团节水设备企业冬闲赶订单 中新网乌鲁木齐12月11日电 (史玉江)时下，新疆生产建设兵团各农资企业抢抓生产时机，开足马力赶制订单，把冬闲变成增收致… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:04</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746907.shtml" target="_blank" rel="noopener noreferrer">新疆兵团节水设备企业冬闲赶订单</a></h3>
+        <p class="digest">中新网乌鲁木齐12月11日电 (史玉江)时下，新疆生产建设兵团各农资企业抢抓生产时机，开足马力赶制订单，把冬闲变成增收致…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0063</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746907.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="中国平安荣获11项“金融科技发展奖”，实现一等奖“四连冠” 近日，2025年度中国人民银行金融科技发展奖(以下简称“金发奖”)评选结果出炉，中国平安斩获11个奖项突破新高，包括一等… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 15:34</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746878.shtml" target="_blank" rel="noopener noreferrer">中国平安荣获11项“金融科技发展奖”，实现一等奖“四连冠”</a></h3>
+        <p class="digest">近日，2025年度中国人民银行金融科技发展奖(以下简称“金发奖”)评选结果出炉，中国平安斩获11个奖项突破新高，包括一等…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0062</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746878.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="政策举措落地显效 消费扩容提质激发内需潜力 焦点访谈｜政策举措落地显效 消费扩容提质激发内需潜力 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:31</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746939.shtml" target="_blank" rel="noopener noreferrer">政策举措落地显效 消费扩容提质激发内需潜力</a></h3>
+        <p class="digest">焦点访谈｜政策举措落地显效 消费扩容提质激发内需潜力</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0062</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746939.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="（经济观察）强化就业优先政策 中国筑牢民生底线 中新社北京12月11日电 (记者 刘文文)中央经济工作会议12月9日至10日在北京举行。会议提出“强化就业优先政策”，并… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 15:37</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746881.shtml" target="_blank" rel="noopener noreferrer">（经济观察）强化就业优先政策 中国筑牢民生底线</a></h3>
+        <p class="digest">中新社北京12月11日电 (记者 刘文文)中央经济工作会议12月9日至10日在北京举行。会议提出“强化就业优先政策”，并…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0062</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746881.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="今年已有超440艘次邮轮从上海邮轮口岸出入境 中新社上海12月11日电 (陈静 卢姣)上海边检总站浦江边检站(下称：浦江边检站)方面11日披露，今年截至12月10日，… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 15:39</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746882.shtml" target="_blank" rel="noopener noreferrer">今年已有超440艘次邮轮从上海邮轮口岸出入境</a></h3>
+        <p class="digest">中新社上海12月11日电 (陈静 卢姣)上海边检总站浦江边检站(下称：浦江边检站)方面11日披露，今年截至12月10日，…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0061</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746882.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="关系肉、盐、奶等 23项食品安全新国标“亮相” 原标题：新华社权威快报｜关系肉、盐、奶等#8195;23项食品安全新国标“亮相” 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 16:04</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746913.shtml" target="_blank" rel="noopener noreferrer">关系肉、盐、奶等 23项食品安全新国标“亮相”</a></h3>
+        <p class="digest">原标题：新华社权威快报｜关系肉、盐、奶等#8195;23项食品安全新国标“亮相”</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0061</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746913.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="九成ai短剧半年难回本 千亿短剧赛道如何“去虚火”？ 每分钟一部新剧 九成ai短剧半年难回本 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 15:56</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746866.shtml" target="_blank" rel="noopener noreferrer">九成AI短剧半年难回本 千亿短剧赛道如何“去虚火”？</a></h3>
+        <p class="digest">每分钟一部新剧 九成AI短剧半年难回本</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0059</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746866.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="a股收评：超2900只个股飘红，三大指数收跌 a股收评：超2900只个股飘红，三大指数收跌；餐饮旅游、农业、家电、零售上涨；半导体、电脑硬件、贵金属、软件下跌 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 15:11</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746868.shtml" target="_blank" rel="noopener noreferrer">A股收评：超2900只个股飘红，三大指数收跌</a></h3>
+        <p class="digest">A股收评：超2900只个股飘红，三大指数收跌；餐饮旅游、农业、家电、零售上涨；半导体、电脑硬件、贵金属、软件下跌</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0057</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746868.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="12月11日“农产品批发价格200指数”比前一天上升0.18个点 中新网12月11日电 据农业农村部网站消息，农业农村部监测数据显示，12月11日“农产品批发价格200指数”为114.8… 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 14:41</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746852.shtml" target="_blank" rel="noopener noreferrer">12月11日“农产品批发价格200指数”比前一天上升0.18个点</a></h3>
+        <p class="digest">中新网12月11日电 据农业农村部网站消息，农业农村部监测数据显示，12月11日“农产品批发价格200指数”为114.8…</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0057</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746852.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-grade="B" data-text="中消协向社会公开征集2027年消费维权年主题 中新网12月11日电 据中国消费者协会网站11日消息，中国消费者协会自即日起面向社会公开征集2027年消费维权年主题。 中新网·财经" style="--accent:#2563eb">
+        <div class="card-top">
+          <span class="badge" style="background:#2563eb">B · 常规资讯</span>
+          <span class="pub">12月11日 周五 14:46</span>
+        </div>
+        <h3 class="title"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10746853.shtml" target="_blank" rel="noopener noreferrer">中消协向社会公开征集2027年消费维权年主题</a></h3>
+        <p class="digest">中新网12月11日电 据中国消费者协会网站11日消息，中国消费者协会自即日起面向社会公开征集2027年消费维权年主题。</p>
+        <div class="reason">💡 一般行业资讯（规则降级评定）</div>
+        <div class="signals"></div>
+        <div class="card-foot">
+          <span class="src">中新网·财经</span>
+          <span class="rrf">RRF 0.0055</span>
+          <a class="go" href="https://www.chinanews.com.cn/cj/2026/12-11/10746853.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>历史归档：<a href="archive/2026-12-11.html">2026-12-11</a></p>
+  <p style="margin-top:8px">OmniRadar V4.5 · 存储引擎：sqlite · 异常源数：1 · <a href="data/latest.json">查看 JSON 数据</a></p>
+</footer>
+
+<script>
+(function(){
+  var curFilter = "ALL";
+  var q = document.getElementById("q");
+  var cards = document.querySelectorAll(".card");
+  function apply(){
+    var kw = (q.value || "").trim().toLowerCase();
+    cards.forEach(function(c){
+      var g = c.dataset.grade;
+      var txt = c.dataset.text || "";
+      var okG = curFilter === "ALL" || (curFilter === "S" && g === "S") || (curFilter === "SA" && (g === "S" || g === "A"));
+      var okQ = !kw || txt.indexOf(kw) !== -1;
+      c.classList.toggle("hidden", !(okG && okQ));
+    });
+  }
+  document.querySelectorAll(".fbtn").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".fbtn").forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      curFilter = b.dataset.f;
+      apply();
+    });
+  });
+  q.addEventListener("input", apply);
+})();
+</script>
+</body>
+</html>

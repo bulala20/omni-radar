@@ -1,0 +1,25 @@
+name: OmniRadar CI & Evals Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Unit tests (stdlib)
+        run: python -m unittest discover -s tests -v
+
+      - name: Offline Golden Evals Gate
+        run: python evals/run_eval.py

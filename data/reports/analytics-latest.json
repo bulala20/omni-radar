@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-11",
+  "engine": "stdlib",
+  "total_items_in_db": 227,
+  "grade_distribution": {
+    "S": 52,
+    "A": 77,
+    "B": 94,
+    "C": 4
+  },
+  "source_efficiency": [
+    {
+      "source": "掘金",
+      "total": 40,
+      "sa_cnt": 40,
+      "sa_rate": 100.0,
+      "avg_score": 9.43
+    },
+    {
+      "source": "Hacker News",
+      "total": 38,
+      "sa_cnt": 34,
+      "sa_rate": 89.5,
+      "avg_score": 4.27
+    },
+    {
+      "source": "GitHub Trending",
+      "total": 24,
+      "sa_cnt": 24,
+      "sa_rate": 100.0,
+      "avg_score": 9.48
+    },
+    {
+      "source": "人人都是产品经理",
+      "total": 15,
+      "sa_cnt": 9,
+      "sa_rate": 60.0,
+      "avg_score": 4.44
+    },
+    {
+      "source": "极客公园",
+      "total": 14,
+      "sa_cnt": 7,
+      "sa_rate": 50.0,
+      "avg_score": 2.66
+    },
+    {
+      "source": "运营派",
+      "total": 19,
+      "sa_cnt": 6,
+      "sa_rate": 31.6,
+      "avg_score": 1.88
+    },
+    {
+      "source": "量子位",
+      "total": 9,
+      "sa_cnt": 4,
+      "sa_rate": 44.4,
+      "avg_score": 2.13
+    },
+    {
+      "source": "中新网·财经",
+      "total": 25,
+      "sa_cnt": 2,
+      "sa_rate": 8.0,
+      "avg_score": 2.03
+    },
+    {
+      "source": "爱范儿",
+      "total": 20,
+      "sa_cnt": 2,
+      "sa_rate": 10.0,
+      "avg_score": 1.19
+    },
+    {
+      "source": "BBC Tech",
+      "total": 14,
+      "sa_cnt": 1,
+      "sa_rate": 7.1,
+      "avg_score": 1.21
+    },
+    {
+      "source": "少数派",
+      "total": 9,
+      "sa_cnt": 0,
+      "sa_rate": 0.0,
+      "avg_score": 0.78
+    }
+  ],
+  "top_keywords": [
+    {
+      "keyword": "Agent",
+      "count": 52
+    },
+    {
+      "keyword": "开源项目",
+      "count": 25
+    },
+    {
+      "keyword": "MCP",
+      "count": 15
+    },
+    {
+      "keyword": "Workflow",
+      "count": 14
+    },
+    {
+      "keyword": "Show",
+      "count": 12
+    },
+    {
+      "keyword": "LLM",
+      "count": 7
+    },
+    {
+      "keyword": "RAG",
+      "count": 7
+    },
+    {
+      "keyword": "agents",
+      "count": 7
+    },
+    {
+      "keyword": "Claude",
+      "count": 6
+    },
+    {
+      "keyword": "agent",
+      "count": 6
+    },
+    {
+      "keyword": "Agents",
+      "count": 4
+    },
+    {
+      "keyword": "OpenAI",
+      "count": 4
+    },
+    {
+      "keyword": "Mac",
+      "count": 4
+    },
+    {
+      "keyword": "万字长文",
+      "count": 3
+    },
+    {
+      "keyword": "workflow",
+      "count": 3
+    }
+  ],
+  "runs_checked": 1,
+  "runs_ok": 1,
+  "stability_rate_pct": 100.0,
+  "cumulative_tokens": 0,
+  "cumulative_cost_cny": 0.0
+}

@@ -1,0 +1,42 @@
+{
+  "lookback_days": 3,
+  "max_workers": 8,
+  "simhash_distance": 4,
+  "top_n_llm": 40,
+  "max_wiki_per_run": 6,
+  "keywords": [
+    "AI agent",
+    "LLM workflow",
+    "RAG",
+    "MCP"
+  ],
+  "sources": {
+    "aihot": true,
+    "hackernews": true,
+    "github": true,
+    "juejin": true
+  },
+  "rss_feeds": [
+    {"name": "量子位", "url": "https://www.qbitai.com/feed", "channel": "ai"},
+    {"name": "极客公园", "url": "https://www.geekpark.net/rss", "channel": "ai"},
+    {"name": "爱范儿", "url": "https://www.ifanr.com/feed", "channel": "industry"},
+    {"name": "少数派", "url": "https://sspai.com/feed", "channel": "media"},
+    {"name": "人人都是产品经理", "url": "https://www.woshipm.com/feed", "channel": "media"},
+    {"name": "运营派", "url": "https://www.yunyingpai.com/feed", "channel": "media"},
+    {"name": "中新网·财经", "url": "https://www.chinanews.com.cn/rss/finance.xml", "channel": "industry"},
+    {"name": "BBC Tech", "url": "http://feeds.bbci.co.uk/news/technology/rss.xml", "channel": "industry"}
+  ],
+  "llm": {
+    "base_url": "https://api.openai.com/v1",
+    "fast_model": "gpt-4o-mini",
+    "strong_model": "gpt-4o-mini",
+    "timeout": 45,
+    "batch_size": 20,
+    "input_price_per_m": 1.0,
+    "output_price_per_m": 4.0
+  },
+  "notify": {
+    "min_grade": "A",
+    "max_items_per_push": 10
+  }
+}

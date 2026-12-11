@@ -1,0 +1,1103 @@
+{
+  "date": "2026-12-11",
+  "summary": {
+    "run_at": "2026-12-11 17:32",
+    "raw_count": 229,
+    "unique_count": 227,
+    "dropped_dup": 2,
+    "new_count": 227,
+    "sa_count": 129,
+    "wiki_written": 6,
+    "pushed_count": 0,
+    "error_count": 1,
+    "llm_mode": "rule_fallback",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_cost_cny": 0.0,
+    "elapsed_sec": 15.84,
+    "storage_backend": "sqlite",
+    "status": "ok"
+  },
+  "cross_validated": [
+    {
+      "domain": "chinanews.com.cn",
+      "items": 25,
+      "sources": [
+        "中新网·财经"
+      ]
+    },
+    {
+      "domain": "ifanr.com",
+      "items": 20,
+      "sources": [
+        "爱范儿"
+      ]
+    },
+    {
+      "domain": "yunyingpai.com",
+      "items": 19,
+      "sources": [
+        "运营派"
+      ]
+    },
+    {
+      "domain": "woshipm.com",
+      "items": 15,
+      "sources": [
+        "人人都是产品经理"
+      ]
+    },
+    {
+      "domain": "bbc.co.uk",
+      "items": 14,
+      "sources": [
+        "BBC Tech"
+      ]
+    },
+    {
+      "domain": "geekpark.net",
+      "items": 14,
+      "sources": [
+        "极客公园"
+      ]
+    },
+    {
+      "domain": "qbitai.com",
+      "items": 9,
+      "sources": [
+        "量子位"
+      ]
+    },
+    {
+      "domain": "sspai.com",
+      "items": 9,
+      "sources": [
+        "少数派"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "title": "[开源项目] wrong-nebula/sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an inde…",
+      "pre_score": 13.24,
+      "rrf_score": 0.013375,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:19285"
+      ],
+      "published": "2026-12-02T18:09:07Z"
+    },
+    {
+      "title": "万字长文图解 Agent 面试题：ReAct、MCP、Skills、Function call、Tools、A2A、Workflow 等",
+      "url": "https://juejin.cn/post/7628156003448553506",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "大家好，我是小林。 今年，AI 圈子里最火的一个词，毫无疑问就是 Agent（智能体）。 打开技术社区，满屏都是 Age…",
+      "pre_score": 12.07,
+      "rrf_score": 0.011992,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:4374"
+      ],
+      "published": "2026-04-14T03:49:27Z"
+    },
+    {
+      "title": "前端开发 AI Agent 智能体，需要掌握哪些知识？",
+      "url": "https://juejin.cn/post/7547330342706921518",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "大家好，我是双越老师。本文介绍前端人员开发一个 AI Agent 需要哪些核心技能，包括 LLM 提示词工程 langC…",
+      "pre_score": 10.92,
+      "rrf_score": 0.011991,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:22168"
+      ],
+      "published": "2025-09-08T00:54:46Z"
+    },
+    {
+      "title": "用OpenClaw搭了16个AI Agent，一个人运营13个自媒体平台",
+      "url": "https://juejin.cn/post/7607082524309061672",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "大家好，我是孟健。 昨晚9点半，我的16个AI员工同时开工了。 不是夸张。8个平台运营Agent在21:30到21:56…",
+      "pre_score": 10.52,
+      "rrf_score": 0.011982,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "业务/变现×1",
+        "社区热度:29672"
+      ],
+      "published": "2026-02-19T11:17:31Z"
+    },
+    {
+      "title": "[开源项目] chu-uu/AgentDesk",
+      "url": "https://github.com/chu-uu/AgentDesk",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "基于 Python 和 Vue 的多 Agent 智能客服工作台，支持意图识别、Agent 路由、多轮对话记忆、RAG …",
+      "pre_score": 13.48,
+      "rrf_score": 0.011931,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "业务/变现×2",
+        "社区热度:64"
+      ],
+      "published": "2026-12-10T07:43:10Z"
+    },
+    {
+      "title": "字节跳动开源 AI Agent 框架 Agent TARS",
+      "url": "https://juejin.cn/post/7483870074287243303",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "字节开源了一套 AI Agent 框架：Agent TARS 支持深度研究、电脑操作、文件编辑、MCP。 字节跳动开源 …",
+      "pre_score": 11.94,
+      "rrf_score": 0.011789,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:3609"
+      ],
+      "published": "2025-03-21T06:03:21Z"
+    },
+    {
+      "title": "[开源项目] raingracklegive/AI-Engineering-Workshop",
+      "url": "https://github.com/raingracklegive/AI-Engineering-Workshop",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "AI Engineering Workshop brings together hands-on tutorials a…",
+      "pre_score": 12.61,
+      "rrf_score": 0.011639,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×4",
+        "社区热度:116"
+      ],
+      "published": "2026-12-09T13:15:27Z"
+    },
+    {
+      "title": "[LLM-Agents]万字长文深度解析Agent反思工作流框架Reflexion下篇：ReflectionAgent workflow",
+      "url": "https://juejin.cn/post/7373579100285747209",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "本文在LLM ReAct工作流程基础上探讨如何构建反思工作流，如何设计scratchpad，如何设计反思的Prompt，…",
+      "pre_score": 11.93,
+      "rrf_score": 0.011624,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:3538"
+      ],
+      "published": "2024-05-28T01:27:14Z"
+    },
+    {
+      "title": "AI圈名词全解：LLM、Agent、MCP、RAG、Skill、Workflow……",
+      "url": "https://juejin.cn/post/7628424522786275378",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "最近AI圈的新词是不是越冒越多？什么LLM、Agent、MCP、RAG、Skill、Workflow……看着一堆英文缩写…",
+      "pre_score": 12.55,
+      "rrf_score": 0.011486,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×4",
+        "社区热度:310"
+      ],
+      "published": "2026-04-14T12:10:57Z"
+    },
+    {
+      "title": "🔥🔥🔥AI Agent从入门到实践：从底层原理到如何从0手搓一个AI 智能体",
+      "url": "https://juejin.cn/post/7624357532246507561",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "上周五下午，组里一个平时挺上进的同事跑到我工位旁。 “老大，我那个 Agent 又抽风了。”他挠着头，“调了两天 pro…",
+      "pre_score": 10.58,
+      "rrf_score": 0.011448,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:13094"
+      ],
+      "published": "2026-04-03T08:43:47Z"
+    },
+    {
+      "title": "🚀 从0搞懂 LLM 生态：Prompt、Agent、Function Call、Skill、MCP、RAG、Workflow… 一文带你入门",
+      "url": "https://juejin.cn/post/7648152309277589544",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "本文系统讲解了LLM生态核心概念，包括Prompt、Agent、Function Calling、Skill、MCP、R…",
+      "pre_score": 12.46,
+      "rrf_score": 0.011319,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×4",
+        "社区热度:270"
+      ],
+      "published": "2026-06-07T14:41:52Z"
+    },
+    {
+      "title": "【最佳实践】Anthropic：如何构建有效的 Agent",
+      "url": "https://juejin.cn/post/7451194645646475299",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Anthropic 公司最近发表了一篇博文，对如何构建有效的 LLM Agent 提供了系统性阐述，并深入探讨了各种 W…",
+      "pre_score": 11.48,
+      "rrf_score": 0.011161,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:1781"
+      ],
+      "published": "2024-12-22T15:24:57Z"
+    },
+    {
+      "title": "前端视角下认识 AI Agent 和 LangChain",
+      "url": "https://juejin.cn/post/7604039449468895282",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "在过去的一年里，我们见证了大型语言模型（LLM）的飞速发展。从 ChatGPT 到各种开源模型，它们强大的对话和内容生成…",
+      "pre_score": 10.28,
+      "rrf_score": 0.011131,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:8195"
+      ],
+      "published": "2026-02-09T06:58:36Z"
+    },
+    {
+      "title": "[开源项目] CentipedeIntrigue/opencode-coding-agent-toolkit",
+      "url": "https://github.com/CentipedeIntrigue/opencode-coding-agent-toolkit",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "OpenCode Coding Agent Toolkit refers to an MIT-licensed, pro…",
+      "pre_score": 11.86,
+      "rrf_score": 0.011087,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×4",
+        "社区热度:17"
+      ],
+      "published": "2026-12-10T16:56:10Z"
+    },
+    {
+      "title": "从workflow到ReAct提升Agent智能化水平",
+      "url": "https://juejin.cn/post/7494448615240286243",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "本文介绍ReAct框架Agent和传统workflow方式之间的区别，顺带说明其依赖的FunctionCall能力，以及…",
+      "pre_score": 11.26,
+      "rrf_score": 0.01103,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:1268"
+      ],
+      "published": "2025-04-18T12:15:05Z"
+    },
+    {
+      "title": "[开源项目] sarvarbekabdupattoyev/dictator-win",
+      "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Open-source Hermes AI agent for Windows. Control apps, files…",
+      "pre_score": 11.21,
+      "rrf_score": 0.010986,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:833"
+      ],
+      "published": "2026-12-03T11:33:09Z"
+    },
+    {
+      "title": "LLM Agent提效进阶1：反思工作流——91%精度大超GPT-4 24%",
+      "url": "https://juejin.cn/post/7371319684841881611",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "今天我们将深入LLM中4种Agent工作流中的反思工作流，反思一种让LLM自动执行提供关键反馈的步骤，并自动批评自己的输…",
+      "pre_score": 11.09,
+      "rrf_score": 0.010942,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "业务/变现×1",
+        "社区热度:2480"
+      ],
+      "published": "2024-05-22T03:13:19Z"
+    },
+    {
+      "title": "2026年前端开发工程师转型AI Agent开发工程师全指南",
+      "url": "https://juejin.cn/post/7631007870080073770",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "深度剖析前端工程师转型AI Agent开发的必要性、可行性及完整路径，通过对比技术栈、分析核心优势、构建知识图谱，为处于…",
+      "pre_score": 8.87,
+      "rrf_score": 0.010865,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:27582"
+      ],
+      "published": "2026-04-22T00:58:52Z"
+    },
+    {
+      "title": "走进 AI Agent",
+      "url": "https://juejin.cn/post/7670003108343513122",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "如果你刚接触 AI Agent，可能会觉得这个概念既熟悉又陌生——熟悉是因为到处都在谈论，陌生是因为很难说清楚它到底是什…",
+      "pre_score": 8.75,
+      "rrf_score": 0.01077,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:22694"
+      ],
+      "published": "2026-08-04T09:42:28Z"
+    },
+    {
+      "title": "🔥从聊天到干活：三分钟搞懂 LLM、Agent、RAG、Skill",
+      "url": "https://juejin.cn/post/7608782906941308968",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "面试官:现在大家聊的 LLM、Agent、RAG、Function Calling、Skill 这些你怎么看？",
+      "pre_score": 10.1,
+      "rrf_score": 0.010732,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:6242"
+      ],
+      "published": "2026-02-23T10:49:54Z"
+    },
+    {
+      "title": "[开源项目] mocasus/unprompted",
+      "url": "https://github.com/mocasus/unprompted",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Art-directed web design engine & anti-slop filter for AI cod…",
+      "pre_score": 11.08,
+      "rrf_score": 0.010709,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:760"
+      ],
+      "published": "2026-11-29T15:09:21Z"
+    },
+    {
+      "title": "[开源项目] eragritchiegg15-beep/coregold-usdt-vcc-geospatial-ai-agents-multi-api-billing-guide",
+      "url": "https://github.com/eragritchiegg15-beep/coregold-usdt-vcc-geospatial-ai-agents-multi-api-billing-guide",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "With location intelligence platforms like Esri's ArcGIS roll…",
+      "pre_score": 11.75,
+      "rrf_score": 0.01053,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×4",
+        "社区热度:71"
+      ],
+      "published": "2026-11-30T10:42:17Z"
+    },
+    {
+      "title": "走进 AI Agent 第二篇：决定 AI Agent 能力上限的关键技术",
+      "url": "https://juejin.cn/post/7677562804154531890",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "决定 Agent 实际表现的，不只是模型，更是上下文如何组织。从 KV Cache 缓存失效机制、Skills 渐进式披…",
+      "pre_score": 8.7,
+      "rrf_score": 0.010521,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:21089"
+      ],
+      "published": "2026-08-25T06:25:04Z"
+    },
+    {
+      "title": "2026年4月GitHub AI开源项目盘点：从Skills到Agent，AI编程工具的新范式",
+      "url": "https://juejin.cn/post/7627396290868019263",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "一、本周GitHub AI项目热度榜 排名 项目 Star数 今日新增 核心亮点 1 hermes-agent 62,8…",
+      "pre_score": 9.99,
+      "rrf_score": 0.010411,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:5222"
+      ],
+      "published": "2026-04-12T13:36:18Z"
+    },
+    {
+      "title": "[开源项目] ethanplusai/designtaste",
+      "url": "https://github.com/ethanplusai/designtaste",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Agent design skill, website design inspiration gallery, open…",
+      "pre_score": 10.67,
+      "rrf_score": 0.010301,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:368"
+      ],
+      "published": "2026-12-03T08:39:35Z"
+    },
+    {
+      "title": "前端工程师转型 AI Agent 工程师：后端能力补全指南",
+      "url": "https://juejin.cn/post/7618456150179643418",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "从前端到 AI Agent 开发，你需要掌握的后端技能体系与实战路径 本文带你搞懂。 本文从原理到实战带你搞懂，阅读即可…",
+      "pre_score": 8.67,
+      "rrf_score": 0.010295,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:20364"
+      ],
+      "published": "2026-03-18T23:00:55Z"
+    },
+    {
+      "title": "[开源项目] sai2fast/zword",
+      "url": "https://github.com/sai2fast/zword",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "The reverse engineering engine built for AI agents. Decompil…",
+      "pre_score": 9.92,
+      "rrf_score": 0.010198,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:2629"
+      ],
+      "published": "2026-12-07T06:58:03Z"
+    },
+    {
+      "title": "2026 年从 0 开发 AI Agent 需要的 10 个技能",
+      "url": "https://juejin.cn/post/7648894966207152180",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "大家好，我是双越。wangEditor 作者，前百度 滴滴 资深前端工程师，慕课网金牌讲师，PMP，前端面试派 作者。本…",
+      "pre_score": 8.5,
+      "rrf_score": 0.010086,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:15483"
+      ],
+      "published": "2026-06-09T00:37:30Z"
+    },
+    {
+      "title": "[开源项目] QuarkLocksmithDetect/AI-Engineering-Lab",
+      "url": "https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "AI Engineering Lab collects tutorials and example projects f…",
+      "pre_score": 10.45,
+      "rrf_score": 0.009972,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:124"
+      ],
+      "published": "2026-12-09T13:15:21Z"
+    },
+    {
+      "title": "Claude Code、Codex、Cursor三分天下：2026年AI编程Agent生态全景剖析",
+      "url": "https://juejin.cn/post/7646622729529737256",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "2026年6月，AI编程工具领域迎来了一个标志性时刻。Anthropic发布Claude Code，Cursor推出官方…",
+      "pre_score": 8.46,
+      "rrf_score": 0.009968,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:14582"
+      ],
+      "published": "2026-06-02T11:36:06Z"
+    },
+    {
+      "title": "AI Agent 框架大盘点：Coze、Dify 到 LangChain，哪款是你的菜？",
+      "url": "https://juejin.cn/post/7511903601452777481",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "目录 开篇：Agent 炙手可热的背景与挑战 Part1：Agent 框架入门区（面向产品/前端/运营） 🧱 Coze：…",
+      "pre_score": 9.4,
+      "rrf_score": 0.009848,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "业务/变现×1",
+        "社区热度:5376"
+      ],
+      "published": "2025-06-04T09:41:19Z"
+    },
+    {
+      "title": "[开源项目] maobao-ai/banana3-25d-parallax",
+      "url": "https://github.com/maobao-ai/banana3-25d-parallax",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Turn ONE flat image into a 60fps 2.5D parallax reel using Na…",
+      "pre_score": 9.46,
+      "rrf_score": 0.009743,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:764"
+      ],
+      "published": "2026-12-09T16:31:18Z"
+    },
+    {
+      "title": "别再吹通用型Al Agent了！其实真实业务都是Workflow",
+      "url": "https://juejin.cn/post/7497919799172317184",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "前言： 今天，我们分为通用型AI Agent VS Workflow，以及Workflow的5种常见模式，这两个部分来详…",
+      "pre_score": 9.46,
+      "rrf_score": 0.00966,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:2359"
+      ],
+      "published": "2025-04-28T05:44:37Z"
+    },
+    {
+      "title": "V047： Workflow 与 Agent：确定性流水线 vs 不确定探索——AI 工程的双层能力",
+      "url": "https://juejin.cn/post/7665189305632391203",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Workflow 与 Agent：确定性流水线 vs 不确定探索——AI 工程的双层能力 v045 把 LangChai…",
+      "pre_score": 10.01,
+      "rrf_score": 0.009621,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:183"
+      ],
+      "published": "2026-07-22T14:40:11Z"
+    },
+    {
+      "title": "AI知识库别拿去管研发进度，这两件事从根上就是反的",
+      "url": "https://www.woshipm.com/ai/6508887.html",
+      "source": "人人都是产品经理",
+      "channel": "media",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "开发用AI自动写知识库还能顺带改进度看板？听着很美，但真放进团队两周就得翻车。本文用一个后端开发普通的一周，拆解为什么知…",
+      "pre_score": 9.97,
+      "rrf_score": 0.009529,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "业务/变现×1"
+      ],
+      "published": "2026-12-11T06:28:30Z"
+    },
+    {
+      "title": "AI Agent 开发究竟是啥？如何用 AI 开发 Agent ？深入浅出给你一套概念",
+      "url": "https://juejin.cn/post/7653293019979661355",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "什么是 AI Agent？它和普通聊天机器人到底有什么区别？或者说为什么叫 Agent ？今天我们主要是聊概念理解，一些…",
+      "pre_score": 8.06,
+      "rrf_score": 0.009415,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:7976"
+      ],
+      "published": "2026-06-22T00:56:18Z"
+    },
+    {
+      "title": "AI Agent 系统中的常用 Workflow 模式(1)",
+      "url": "https://juejin.cn/post/7615124045595639860",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Agent 系统中的常用 Workflow 模式 引言 过去一年间，大语言模型（LLM）智能体的应用越来越广泛，从简单的…",
+      "pre_score": 9.59,
+      "rrf_score": 0.009258,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "业务/变现×1",
+        "社区热度:243"
+      ],
+      "published": "2026-03-10T01:16:23Z"
+    },
+    {
+      "title": "万字长文解析AI Agent技术原理和应用",
+      "url": "https://juejin.cn/post/7388784573105963027",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "深入剖析了AI Agent这一前沿科技领域的全貌。从基础概念的澄清，到技术原理的细致解构，再跨越至丰富多样的应用场景探索…",
+      "pre_score": 8.02,
+      "rrf_score": 0.009236,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:7505"
+      ],
+      "published": "2024-07-08T07:32:51Z"
+    },
+    {
+      "title": "2026 GitHub 最火的 10 个 AI Agent 框架：普通开发者的选型指南",
+      "url": "https://juejin.cn/post/7594270467030286363",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "一、框架爆发的选择难题 2026年，AI Agent框架已经从\"新鲜事物\"变成\"必备工具\"。但问题随之而来：LangCh…",
+      "pre_score": 8.01,
+      "rrf_score": 0.00917,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:7367"
+      ],
+      "published": "2026-01-12T09:44:29Z"
+    },
+    {
+      "title": "[开源项目] withabdul/eling",
+      "url": "https://github.com/withabdul/eling",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Local-first, high-recall long-term memory engine for AI codi…",
+      "pre_score": 9.72,
+      "rrf_score": 0.009137,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:71"
+      ],
+      "published": "2026-12-06T08:30:13Z"
+    },
+    {
+      "title": "[开源项目] agnogad/ohmyrust",
+      "url": "https://github.com/agnogad/ohmyrust",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "AI coding agent skill & zero-dep CLI toolkit for Rust build …",
+      "pre_score": 8.75,
+      "rrf_score": 0.009091,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:496"
+      ],
+      "published": "2026-12-05T20:30:32Z"
+    },
+    {
+      "title": "5分钟手把手系列(三)：本地编写一个AI Agent（Langchain + Ollama）",
+      "url": "https://juejin.cn/post/7414310200674435087",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "背景 随着AI技术的不断升级，AI智能体的应用场景也非常多应用场景下不断普及与落地，很多线上零代码编排平台也如雨后春笋一…",
+      "pre_score": 7.97,
+      "rrf_score": 0.009055,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:6945"
+      ],
+      "published": "2024-09-14T08:46:05Z"
+    },
+    {
+      "title": "AI Agent从Demo到生产：2026年主流Agent开发框架全景对比与实战选型指南",
+      "url": "https://juejin.cn/post/7650825348369088546",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "引言：Agent元年，一切都在被重新定义 2025年末到2026年中，AI产业发生了一个关键的范式转移：竞争的核心从\"谁…",
+      "pre_score": 7.97,
+      "rrf_score": 0.009039,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:6875"
+      ],
+      "published": "2026-06-14T04:20:06Z"
+    },
+    {
+      "title": "[开源项目] xuliang2024/wechat-notify-agent",
+      "url": "https://github.com/xuliang2024/wechat-notify-agent",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "企业微信推送与微信通知网关（Server酱 / PushPlus 开源替代）— Claude Code / AI Age…",
+      "pre_score": 8.69,
+      "rrf_score": 0.008995,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:558"
+      ],
+      "published": "2026-11-30T09:07:21Z"
+    },
+    {
+      "title": "AI 实现范式对比：Workflow / Agent / RAG",
+      "url": "https://juejin.cn/post/7683062233580240906",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "AI 实现范式对比：Workflow / Agent / RAG 流程固定选Workflow，需要知识选 RAG。需要自…",
+      "pre_score": 9.53,
+      "rrf_score": 0.008948,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:86"
+      ],
+      "published": "2026-09-08T10:22:03Z"
+    },
+    {
+      "title": "[开源项目] MultipleAIModels/multimodels-nodejs-script",
+      "url": "https://github.com/MultipleAIModels/multimodels-nodejs-script",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "AblitModels is a unified AI API platform providing access to…",
+      "pre_score": 9.55,
+      "rrf_score": 0.00888,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:42"
+      ],
+      "published": "2026-12-08T09:07:25Z"
+    },
+    {
+      "title": "从新认识AI Agent（四）：如何定义 Workflow、Agent、Agentic 的联系和区别？Workflow 和 LLM 如何选择？",
+      "url": "https://juejin.cn/post/7507461367583047720",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "1、如何定义 Workflow、Agent、Agentic 的联系和区别？ 从第 7 问开始，之所以会转到 Workfl…",
+      "pre_score": 8.64,
+      "rrf_score": 0.008861,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:662"
+      ],
+      "published": "2025-05-23T13:14:13Z"
+    },
+    {
+      "title": "初识Agent：什么是Agent？为什么是Agent",
+      "url": "https://juejin.cn/post/7402475006737236006",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "引言 在当今快速发展的科技世界中，人工智能（AI）已经深刻地影响了我们的日常生活。从智能手机中的语音助手，到医疗领域中的…",
+      "pre_score": 7.86,
+      "rrf_score": 0.008752,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:5878"
+      ],
+      "published": "2024-08-13T15:37:51Z"
+    },
+    {
+      "title": "AI Agent开发路线图2025：从入门到精通，一文读懂智能体技术",
+      "url": "https://juejin.cn/post/7563870087032881192",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "AI Agent开发技术及工具链整理，分享给需要的你。今天，我们将通过一份2025年AI Agent开发路线图，全面解析…",
+      "pre_score": 7.84,
+      "rrf_score": 0.008691,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "社区热度:5704"
+      ],
+      "published": "2025-10-22T09:01:48Z"
+    },
+    {
+      "title": "Durable-Workflow-Temporal与Agent控制面分工",
+      "url": "https://juejin.cn/post/7649033490332106761",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Durable Workflow · Temporal 与 Agent 控制面分工 L1 · 是什么 1.1 一句话定义…",
+      "pre_score": 8.4,
+      "rrf_score": 0.008598,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:457"
+      ],
+      "published": "2026-06-09T04:23:35Z"
+    },
+    {
+      "title": "[开源项目] ontomato-ai/OntoPlato",
+      "url": "https://github.com/ontomato-ai/OntoPlato",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Open-source enterprise ontology platform built on Ontomato —…",
+      "pre_score": 9.21,
+      "rrf_score": 0.008548,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3",
+        "社区热度:43"
+      ],
+      "published": "2026-11-28T11:06:49Z"
+    },
+    {
+      "title": "Notion 创始人：AI 时代最大的缺口，已经不在模型本身了",
+      "url": "https://www.woshipm.com/ai/6508863.html",
+      "source": "人人都是产品经理",
+      "channel": "media",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "Notion 一半页面已经由 agent 生成，外部 MCP 调用一年涨 60 倍。Ivan Zhao 把研发、产品、设…",
+      "pre_score": 8.4,
+      "rrf_score": 0.008545,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3"
+      ],
+      "published": "2026-12-11T06:51:41Z"
+    },
+    {
+      "title": "AI功能灰度上线，真不是拨个开关那么简单",
+      "url": "https://www.woshipm.com/pd/6509157.html",
+      "source": "人人都是产品经理",
+      "channel": "media",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "5% 灰度跑得漂亮，放到 50% 却三天炸锅——账单翻十倍、投诉反超上线前。问题不在代码，而在把传统功能的开关思维照搬到…",
+      "pre_score": 7.87,
+      "rrf_score": 0.008476,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "业务/变现×1"
+      ],
+      "published": "2026-12-11T07:52:07Z"
+    },
+    {
+      "title": "AI 时代下Agent 与 Workflow 的融合演进之路",
+      "url": "https://juejin.cn/post/7611143309210402825",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "有人认为 Agent 将取代 Workflow，成为未来的主流交互范式；也有人认为 Workflow 的确定性是业务系统…",
+      "pre_score": 8.34,
+      "rrf_score": 0.00837,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:419"
+      ],
+      "published": "2026-02-26T16:00:45Z"
+    },
+    {
+      "title": "高德一面：Workflow 和 Agent 的差异都说不清楚，怎么做 Agent 开发？",
+      "url": "https://juejin.cn/post/7661983059006357530",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "前言 高德地图这场一面,聊到 LLM 应用开发环节时,面试官抛出了一个问题: 我当时愣了一下。脑子里是有画面的——知道什…",
+      "pre_score": 8.16,
+      "rrf_score": 0.008274,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:313"
+      ],
+      "published": "2026-07-14T06:40:27Z"
+    },
+    {
+      "title": "agent vs workflow",
+      "url": "https://juejin.cn/post/7613920987516682294",
+      "source": "掘金",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "Workflow vs Agent：AI应用选型框架 01 正本清源：核心定义与区分 Anthr",
+      "pre_score": 8.1,
+      "rrf_score": 0.008133,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:289"
+      ],
+      "published": "2026-03-06T04:35:30Z"
+    },
+    {
+      "title": "都在做 Personal Agent，那产品的交互还需要做吗？",
+      "url": "https://www.woshipm.com/share/6509154.html",
+      "source": "人人都是产品经理",
+      "channel": "media",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "当技术负责人用 Cursor 十分钟跑出一个能用的版本，两星期打磨的 17 屏高保真瞬间失去意义。本文记录一位产品经理在…",
+      "pre_score": 5.67,
+      "rrf_score": 0.00793,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×1",
+        "业务/变现×1"
+      ],
+      "published": "2026-12-11T07:50:12Z"
+    },
+    {
+      "title": "[开源项目] romansamurai-r/agent-ops-console",
+      "url": "https://github.com/romansamurai-r/agent-ops-console",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "Zero-dependency local Operations Console for multi-agent AI …",
+      "pre_score": 8.41,
+      "rrf_score": 0.007918,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3"
+      ],
+      "published": "2026-12-09T06:28:14Z"
+    },
+    {
+      "title": "[开源项目] Hazrat-Ali9/RAG-Embeddings-Semantic-Search",
+      "url": "https://github.com/Hazrat-Ali9/RAG-Embeddings-Semantic-Search",
+      "source": "GitHub Trending",
+      "channel": "ai",
+      "grade": "S",
+      "reason": "含可复用实操/开源架构信号且关注度高（规则降级评定）",
+      "digest": "[开源项目] Hazrat-Ali9/RAG-Embeddings-Semantic-Search",
+      "pre_score": 7.9,
+      "rrf_score": 0.007862,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×2",
+        "社区热度:51"
+      ],
+      "published": "2026-12-10T05:36:48Z"
+    },
+    {
+      "title": "Show HN: FolioWiki – LLM wiki in Git with real-time editing and MCP for agents",
+      "url": "https://github.com/evergreen-it-dev/folio",
+      "source": "Hacker News",
+      "channel": "ai",
+      "grade": "A",
+      "reason": "具行业方法论或跨源热度信号，值得跟进（规则降级评定）",
+      "digest": "HN 社区热议（2 赞 / 0 评论）",
+      "pre_score": 8.3,
+      "rrf_score": 0.007826,
+      "seen_count": 1,
+      "signals": [
+        "实操/架构×3"
+      ],
+      "published": "2026-12-10T08:43:11Z"
+    }
+  ]
+}

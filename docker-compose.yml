@@ -1,0 +1,39 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: omni-radar-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: omni_radar
+      MYSQL_USER: radar_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change_me_before_prod}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change_root_before_prod}
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  omni-radar:
+    build: .
+    container_name: omni-radar-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      MYSQL_DSN: mysql://radar_user:${MYSQL_PASSWORD:-change_me_before_prod}@mysql:3306/omni_radar
+    volumes:
+      - ./data:/app/data
+      - ./site:/app/site
+      - ./wiki:/app/wiki
+      - ./config.example.json:/app/config.json:ro
+
+volumes:
+  mysql_data:
